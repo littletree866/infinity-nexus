@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Starfarer</title>
+<link rel="icon" type="image/png" href="../../icon.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="starfarer.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" width="1200" height="600"></canvas>
+  <div id="hud">
+    <div class="stat">
+      <span>Score: <span class="val score" id="score">0</span></span>
+      <span>Combo: <span class="val combo" id="combo">x1</span></span>
+      <span>Deaths: <span class="val" id="deaths">0</span></span>
+      <span>Time: <span class="val" id="time">0.0</span></span>
+    </div>
+    <div class="stat">
+      <span>Sector: <span class="val" id="sector">1</span>/6</span>
+      <button id="pauseBtn">Pause</button>
+    </div>
+  </div>
+  <div id="alert"></div>
+  <div id="hint">
+    <b>←↑↓→</b> move · <b>Space</b> dash · <b>R</b> restart · <b>P</b> pause
+  </div>
+  <div id="dashBar"><div id="dashFill"></div></div>
+  <div id="comboPop"></div>
+  <div id="overlay">
+    <h1 id="ovTitle">Starfarer</h1>
+    <p id="ovSub">Escape the asteroid belt</p>
+    <button id="ovBtn">Launch</button>
+  </div>
+</div>
+<script src="starfarer.js" defer></script>
+</body>
+</html>

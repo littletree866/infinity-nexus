@@ -1,0 +1,420 @@
+:root {
+    --bg: #111714;
+    --panel: #1b2520;
+    --panel2: #243129;
+    --green: #58c77b;
+    --text: #edf5ef;
+    --muted: #9aaca0;
+    --border: #35443a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Fira Sans', sans-serif;
+}
+
+header {
+    background: #19231d;
+    padding: 20px 5%;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo { font-size: 25px; font-weight: bold; color: var(--green); }
+.logo span { color: white; }
+header a { color: var(--muted); text-decoration: none; }
+
+.container { max-width: 1400px; margin: auto; padding: 30px 20px; }
+.page-title { font-size: 30px; margin-bottom: 8px; }
+.subtitle { color: var(--muted); margin-bottom: 25px; }
+
+.search-area { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+
+input, select {
+    background: var(--panel);
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 13px;
+    font-size: 15px;
+    outline: none;
+}
+
+input { flex: 1; min-width: 200px; }
+input:focus, select:focus { border-color: var(--green); }
+
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 25px; }
+
+.filter {
+    border: none;
+    padding: 8px 13px;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    background: var(--panel2);
+    font-weight: bold;
+}
+
+.filter.active { background: var(--green); color: #102016; }
+
+.results { color: var(--muted); margin-bottom: 15px; font-size: 14px; }
+
+.pokemon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.pokemon-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+    content-visibility: auto;
+    contain-intrinsic-size: 220px;
+    position: relative;
+}
+
+.pokemon-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--green);
+    background: var(--panel2);
+}
+
+.pokemon-card.is-form { border-style: dashed; }
+.pokemon-card.is-form .pokemon-name { font-size: 15px; }
+
+.pokemon-number { color: var(--muted); font-size: 13px; }
+
+.pokemon-image {
+    width: 125px;
+    height: 125px;
+    object-fit: contain;
+    display: block;
+    margin: 5px auto;
+}
+
+.pokemon-name {
+    text-align: center;
+    font-size: 19px;
+    font-weight: bold;
+    text-transform: capitalize;
+    margin: 8px 0;
+}
+
+.types { display: flex; justify-content: center; gap: 5px; flex-wrap: nowrap; }
+
+.type {
+    padding: 5px 10px;
+    border-radius: 4px;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.Normal { background: #929a79; }
+.Fire { background: #e56b36; }
+.Water { background: #4789d5; }
+.Electric { background: #d6b52e; }
+.Grass { background: #59a94f; }
+.Ice { background: #68bfc5; }
+.Fighting { background: #bd4844; }
+.Poison { background: #9653a9; }
+.Ground { background: #b18b49; }
+.Flying { background: #8c83d0; }
+.Psychic { background: #e45c8b; }
+.Bug { background: #8c9d32; }
+.Rock { background: #a18c50; }
+.Ghost { background: #665b9c; }
+.Dragon { background: #6253c7; }
+.Dark { background: #65544c; }
+.Steel { background: #8796a6; }
+.Fairy { background: #d887b5; }
+
+.detail {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.65);
+    padding: 40px 20px;
+    overflow-y: auto;
+}
+
+.detail.open {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.detail-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    width: 100%;
+    max-width: 1000px;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: detail-pop 0.15s ease-out;
+}
+
+.detail-panel.compare-panel { max-width: 1200px; }
+
+@keyframes detail-pop {
+    from { transform: scale(0.96); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+}
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.close {
+    background: #35443a;
+    border: none;
+    color: white;
+    padding: 9px 14px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.close:hover { background: #465a4c; }
+
+body.modal-open { overflow: hidden; }
+
+.detail-main {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.detail-image { width: 100%; max-width: 240px; object-fit: contain; }
+.detail-info h2 { font-size: 22px; text-transform: capitalize; margin: 0 0 10px; }
+.section-title { color: var(--green); font-size: 15px; margin: 25px 0 12px; }
+
+.stat-row {
+    display: grid;
+    grid-template-columns: 100px 50px 1fr;
+    gap: 10px;
+    align-items: center;
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+.compare-col .stat-row {
+    grid-template-columns: 100px 35px 20px 1fr;
+    gap: 4px;
+}
+
+.stat-val {
+    text-align: right;
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+.stat-arrow {
+    text-align: center;
+    font-size: 11px;
+    display: none; 
+}
+
+.compare-col .stat-arrow {
+    display: block;
+}
+
+.stat-bar { height: 9px; background: #35443a; border-radius: 10px; overflow: hidden; }
+.stat-fill { height: 100%; background: var(--green); border-radius: 10px; }
+.total { color: var(--green); font-weight: bold; margin-top: 15px; }
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.info-box { background: var(--panel2); padding: 13px; border-radius: 7px; }
+.info-box small { color: var(--muted); display: block; margin-bottom: 6px; }
+.info-box strong { text-transform: capitalize; }
+.info-box .detail-height, 
+.info-box .detail-weight,
+.info-box [class*="cmp-height-"], 
+.info-box [class*="cmp-weight-"] { 
+    text-transform: none; 
+}
+
+.empty { text-align: center; padding: 60px 10px; color: var(--muted); display: none; }
+
+/* --- NEW EVOLUTION TREE LAYOUT --- */
+
+.evo-tree-container {
+    background: var(--panel2);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: auto;
+    width: 100%;
+}
+
+.evo-tree-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+}
+
+.evo-tree-node {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+/* The box around the sprite */
+.evo-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.15s;
+    position: relative;
+}
+
+.evo-box:hover {
+    border-color: var(--green);
+    background: var(--panel2);
+}
+
+.evo-box.current {
+    outline: 2px solid var(--green);
+}
+
+.evo-box img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+}
+
+/* The connecting arrows */
+.evo-tree-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    font-size: 18px;
+    color: var(--text);
+    flex-shrink: 0;
+}
+
+/* Vertical branch container for splits */
+.evo-tree-branch {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* --- COMPARE & ACTIONS --- */
+
+.detail-actions { margin: 14px 0 4px; }
+.detail-actions .cmp-btn { width: 100%; padding: 10px 0; cursor: pointer; }
+
+.compare-pick-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    background: var(--panel);
+    border: 1px solid var(--green);
+    border-radius: 9px;
+    flex-wrap: wrap;
+}
+.compare-pick-bar.visible { display: flex; }
+.compare-pick-bar strong { color: var(--green); text-transform: capitalize; }
+.compare-pick-bar .cmp-btn { padding: 8px 14px; }
+
+.compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 10px;
+}
+
+.compare-col {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.compare-col .cmp-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.compare-col .cmp-head img { width: 130px; height: 130px; object-fit: contain; }
+.compare-col .cmp-head h2 { font-size: 20px; text-transform: capitalize; margin: 0; }
+.compare-col .types { justify-content: center; }
+.compare-col .section-title { margin-top: 18px; }
+
+.cmp-winner { color: var(--green); font-weight: bold; }
+.cmp-loser  { color: var(--muted); }
+
+.cmp-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+.cmp-btn {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    color: white;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+}
+.cmp-btn:hover { border-color: var(--green); }
+.cmp-btn.primary { background: var(--green); color: #102016; border-color: var(--green); }
+
+@media(max-width: 650px) {
+    .detail-main { grid-template-columns: 1fr; }
+    .detail-image { display: block; margin: auto; }
+    header { padding: 18px; }
+    .detail { padding: 15px; }
+    .detail-panel { max-height: calc(100vh - 30px); padding: 18px; }
+    
+    .evo-box img { width: 56px; height: 56px; }
+    
+    .compare-grid { grid-template-columns: 1fr; }
+    .compare-col .cmp-head img { width: 100px; height: 100px; }
+}

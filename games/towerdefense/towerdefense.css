@@ -374,7 +374,6 @@ h3 {
 #upgradeBtn { background: linear-gradient(145deg, #3a8a6a, #1d6a4a); color: #eafffa; box-shadow: 0 6px 0 #0a3a2a, 0 6px 16px #00000066; }
 #sellBtn { background: linear-gradient(145deg, #bf5a5a, #9a3a3a); color: #fff0f0; box-shadow: 0 6px 0 #6a1a1a, 0 6px 16px #00000066; }
 
-/* Shared focus and reduced-motion polish */
 :where(button,a,input,select,textarea):focus-visible { outline: 3px solid rgba(125,211,252,.95); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } }
 

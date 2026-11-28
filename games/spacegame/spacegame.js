@@ -1,9 +1,6 @@
 (function () {
 "use strict";
 
-/* ============================================================
-   CONFIG — tune the game here
-   ============================================================ */
 const CONFIG = {
   W: 900, H: 640,
   player: {
@@ -30,7 +27,7 @@ const CONFIG = {
   },
   boss: {
     baseHp: 9,
-    hpPerCycle: 3,        // +3 HP every completed boss cycle
+    hpPerCycle: 3,        
     w: 70, h: 60,
     speed: 1.8,
     pts: 500,
@@ -58,9 +55,6 @@ const CONFIG = {
 const W = CONFIG.W, H = CONFIG.H;
 const TAU = Math.PI * 2;
 
-/* ============================================================
-   DOM cache
-   ============================================================ */
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 const el = {
@@ -81,9 +75,6 @@ const el = {
   resumeBtn:    document.getElementById('resumeButton'),
 };
 
-/* ============================================================
-   HiDPI canvas — keep backing store crisp on retina
-   ============================================================ */
 (function setupCanvas() {
   const dpr = Math.min(window.devicePixelRatio || 1, 3);
   if (dpr === 1) return;
@@ -94,9 +85,6 @@ const el = {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 })();
 
-/* ============================================================
-   Deterministic, pausable timer queue (replaces setTimeout)
-   ============================================================ */
 class Scheduler {
   constructor() { this.queue = []; this.now = 0; }
   schedule(delayMs, fn) {
@@ -105,7 +93,6 @@ class Scheduler {
   tick(dt) {
     this.now += dt;
     if (!this.queue.length) return;
-    // Stable, sorted tick — safe to add while iterating
     const due = [];
     for (let i = this.queue.length - 1; i >= 0; i--) {
       if (this.queue[i].fireAt <= this.now) due.push(...this.queue.splice(i, 1));
@@ -116,9 +103,6 @@ class Scheduler {
   clear() { this.queue.length = 0; }
 }
 
-/* ============================================================
-   State
-   ============================================================ */
 const state = {
   running: false, paused: false, gameOver: false,
   score: 0,
@@ -147,9 +131,6 @@ const player = {
   invulnUntil: 0,
 };
 
-/* ============================================================
-   Input
-   ============================================================ */
 const keys = Object.freeze({ left: false, right: false, up: false, down: false, fire: false });
 const keyState = { left: false, right: false, up: false, down: false, fire: false };
 
@@ -183,24 +164,16 @@ function mapArrow(key) {
   }
 }
 
-/* ============================================================
-   Helpers
-   ============================================================ */
 const rand    = (a, b) => Math.random() * (b - a) + a;
 const randInt = (a, b) => Math.floor(rand(a, b + 1));
 const now = () => performance.now();
 
-/** Axis-aligned box overlap. Entities may be {x,y,w,h}. */
 function hits(a, b) {
   return Math.abs(a.x - b.x) * 2 < (a.w + b.w) &&
          Math.abs(a.y - b.y) * 2 < (a.h + b.h);
 }
-/** Normalize dt to a 60fps step so speeds are frame-rate independent. */
 const norm = (dt) => dt / 16;
 
-/* ============================================================
-   Background — stars + planets
-   ============================================================ */
 function initStars() {
   state.stars = Array.from({ length: 280 }, () => ({
     x: rand(0, W), y: rand(0, H),
@@ -275,9 +248,6 @@ function drawPlanets() {
   ctx.shadowBlur = 0;
 }
 
-/* ============================================================
-   Drawing helpers — cut boilerplate
-   ============================================================ */
 function glowFill(color, blur) {
   ctx.shadowColor = color; ctx.shadowBlur = blur;
   ctx.fillStyle = color;
@@ -299,9 +269,6 @@ function hexPoints(cx, cy, r, rot = -Math.PI / 6) {
   return out;
 }
 
-/* ============================================================
-   Player
-   ============================================================ */
 function drawPlayer() {
   if (state.paused || state.gameOver) return;
   ctx.save();
@@ -370,9 +337,6 @@ function fireRapidSides() {
   }
 }
 
-/* ============================================================
-   Enemies
-   ============================================================ */
 function spawnEnemy() {
   if (!state.running || state.gameOver || state.paused || state.bossActive) return;
   const types = CONFIG.enemies.types;
@@ -401,7 +365,7 @@ function spawnEnemy() {
 
 function updateEnemies(dt, t) {
   const s = norm(dt);
-  const freezeMul = state.effects.freeze > 0 ? 0.45 : 1;   // no permanent mutation
+  const freezeMul = state.effects.freeze > 0 ? 0.45 : 1;   
   for (let i = state.enemies.length - 1; i >= 0; i--) {
     const e = state.enemies[i];
     e.y += e.speed * s * freezeMul;
@@ -458,9 +422,6 @@ function drawEnemies() {
   ctx.shadowBlur = 0;
 }
 
-/* ============================================================
-   Boss
-   ============================================================ */
 function spawnBoss() {
   const c = CONFIG.boss;
   const cycles = Math.max(0, Math.floor(state.waveCount / 4) - 1);
@@ -539,9 +500,9 @@ function updateBoss(dt, t) {
 }
 
 function bossDefeated() {
-  if (!state.boss) return;              // guard against double-fire
+  if (!state.boss) return;              
   const b = state.boss;
-  state.boss = null;                    // clear first
+  state.boss = null;                    
   state.bossActive = false;
   state.isSwarm = false;
   state.score += b.pts;
@@ -596,9 +557,6 @@ function drawBoss() {
   ctx.fillRect(b.x - 40, b.y - b.h / 2 - 16, 80 * (b.hp / b.maxHp), 8);
 }
 
-/* ============================================================
-   Bullets
-   ============================================================ */
 function updateBullets(dt, t) {
   const s = norm(dt);
   for (let i = state.bullets.length - 1; i >= 0; i--) {
@@ -662,9 +620,6 @@ function drawBullets() {
   ctx.shadowBlur = 0;
 }
 
-/* ============================================================
-   Powerups & health
-   ============================================================ */
 const POWERUP_DEFS = {
   shield: { color: '#2af', icon: '🛡️' },
   rapid:  { color: '#ffbb33', icon: '⚡' },
@@ -750,9 +705,6 @@ function drawHealthPickups() {
   ctx.shadowBlur = 0;
 }
 
-/* ============================================================
-   Bonus ships
-   ============================================================ */
 function spawnBonus() {
   if (!state.running || state.gameOver) return;
   state.bonusShips.push({
@@ -799,9 +751,6 @@ function drawBonus() {
   ctx.shadowBlur = 0;
 }
 
-/* ============================================================
-   Explosions
-   ============================================================ */
 function createExplosion(x, y, size) {
   state.explosions.push({ x, y, maxR: size, r: 4, life: 1, decay: 0.025 + rand(0.01, 0.03) });
 }
@@ -826,9 +775,6 @@ function drawExplosions() {
   ctx.globalAlpha = 1; ctx.shadowBlur = 0;
 }
 
-/* ============================================================
-   Damage / invulnerability
-   ============================================================ */
 function isInvuln(t) { return t < player.invulnUntil; }
 function damagePlayer(amount, t) {
   if (state.effects.shield > t || isInvuln(t)) return;
@@ -837,9 +783,6 @@ function damagePlayer(amount, t) {
   if (state.lives <= 0) gameOver();
 }
 
-/* ============================================================
-   Waves
-   ============================================================ */
 function startWave() {
   if (!state.running || state.gameOver) return;
   state.wave++;
@@ -903,7 +846,7 @@ function checkWaveComplete() {
   const expected = state.isSwarm
     ? Math.floor(waveEnemyCount() * 1.3)
     : waveEnemyCount();
-  if (state.enemiesSpawned < expected) return;   // still spawning
+  if (state.enemiesSpawned < expected) return;   
 
   state.waveClearPending = true;
   const gen = state.generation;
@@ -915,9 +858,6 @@ function checkWaveComplete() {
   });
 }
 
-/* ============================================================
-   HUD (only writes when values change — avoids layout thrash)
-   ============================================================ */
 const hudCache = { score: null, level: null, lives: null, combo: null };
 function updateHUD() {
   if (state.score !== hudCache.score) {
@@ -951,9 +891,6 @@ function showMessage(text) {
   el.msg.style.opacity = 1;
 }
 
-/* ============================================================
-   Game over / pause
-   ============================================================ */
 function gameOver() {
   state.running = false;
   state.gameOver = true;
@@ -972,9 +909,6 @@ function togglePause() {
   }
 }
 
-/* ============================================================
-   Main loop
-   ============================================================ */
 function gameLoop(timestamp) {
   if (!state.running || state.paused || state.gameOver) return;
 
@@ -982,10 +916,8 @@ function gameLoop(timestamp) {
   state.lastTime = timestamp;
   const t = now();
 
-  // Timers first so scheduled spawns land before updates this frame
   state.scheduler.tick(dt);
 
-  // Effect expiry
   if (state.effects.shield && t > state.effects.shield) state.effects.shield = 0;
   if (state.effects.freeze && t > state.effects.freeze) state.effects.freeze = 0;
   if (state.effects.rapid && t > state.effects.rapid) {
@@ -993,7 +925,6 @@ function gameLoop(timestamp) {
     player.shootDelay = CONFIG.player.baseShootDelay;
   }
 
-  // Combo decay
   if (state.combo > 0) {
     state.comboTimer -= dt;
     if (state.comboTimer <= 0) { state.combo = 0; state.comboTimer = 0; }
@@ -1035,9 +966,7 @@ function render(t) {
   drawBonus();
   drawExplosions();
 
-  // Invuln flicker
   if (isInvuln(t) && Math.floor(t / 80) % 2 === 0) {
-    // draw at reduced alpha
     ctx.globalAlpha = 0.35;
   }
   drawPlayer();
@@ -1056,12 +985,10 @@ function render(t) {
     ctx.fillRect(0, 0, W, H);
   }
 
-  // Reticle near player (canvas cursor is hidden while playing)
   drawReticle();
 }
 
 function drawReticle() {
-  // Minimal crosshair just above the ship — gives a sense of aim.
   const y = player.y - player.h / 2 - 10;
   ctx.strokeStyle = 'rgba(140, 200, 255, .55)';
   ctx.lineWidth = 1.5;
@@ -1072,11 +999,8 @@ function drawReticle() {
   ctx.stroke();
 }
 
-/* ============================================================
-   Reset
-   ============================================================ */
 function resetGame() {
-  state.generation++;                    // invalidate any stale scheduled callbacks
+  state.generation++;                    
   state.scheduler.clear();
 
   Object.assign(state, {
@@ -1100,7 +1024,6 @@ function resetGame() {
   player.lastShot = 0;
   player.invulnUntil = 0;
 
-  // Reset HUD cache so it redraws
   Object.keys(hudCache).forEach((k) => (hudCache[k] = null));
 
   el.gameOver.classList.add('hidden');
@@ -1125,9 +1048,6 @@ function resetGame() {
   requestAnimationFrame(gameLoop);
 }
 
-/* ============================================================
-   Menu background loop
-   ============================================================ */
 function menuLoop(timestamp) {
   if (state.running) return;
   const dt = Math.min(32, timestamp - (state.lastTime || timestamp));
@@ -1140,9 +1060,6 @@ function menuLoop(timestamp) {
   requestAnimationFrame(menuLoop);
 }
 
-/* ============================================================
-   Boot
-   ============================================================ */
 el.startBtn.addEventListener('click', resetGame);
 el.restartBtn.addEventListener('click', resetGame);
 el.resumeBtn.addEventListener('click', togglePause);

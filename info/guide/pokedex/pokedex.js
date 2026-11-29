@@ -481,7 +481,7 @@ function parseAbilitySlot(raw) {
 }
 
 function getPokemonSpriteUrl(dexNum) {
-    return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${dexNum}.png`;
+    return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/${dexNum}.png`;
 }
 
 function createPokemonPlaceholderSvg(name, types) {

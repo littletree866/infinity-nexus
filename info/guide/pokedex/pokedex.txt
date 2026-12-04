@@ -10,7 +10,7 @@
 +#Blastoise#, 79, 83, 100, 78, 85, 105, Water, Water, 45, 210, (0 0 0 0 0 3), ????????, ????????, "87% Male", 20, 50, "Medium Slow", Monster, Water1, Torrent, -------, 0, (Red true), "Rain Dish", 0
 +#Caterpie#, 45, 30, 35, 45, 20, 20, Bug, Bug, 255, 53, (1 0 0 0 0 0), ????????, ????????, "50% Male & 50% Female", 15, 50, "Medium Fast", Bug, Bug, "Shield Dust", -------, 0, (Red true), "Run Away", 0
 +#Metapod#, 50, 20, 55, 30, 25, 25, Bug, Bug, 120, 72, (0 0 2 0 0 0), ????????, ????????, "50% Male & 50% Female", 15, 50, "Medium Fast", Bug, Bug, "Shed Skin", -------, 0, (Red true), "Shed Skin", 0
-+#Butterfree#, 95, 20, 80, 109, 125, 71, Bug, Flying, 45, 160, (0 0 0 0 2 1), ????????, ????????, "50% Male & 50% Female", 15, 50, "Medium Fast", Bug, Bug, CompoundEyes, -------, 0, (Red true), "Tinted Lens", 0
++#Butterfree#, 95, 20, 80, 109, 125, 71, Bug, Flying, 45, 160, (0 0 0 0 2 1), ????????, "Silver Dust", "50% Male & 50% Female", 15, 50, "Medium Fast", Bug, Bug, CompoundEyes, -------, 0, (Red true), "Tinted Lens", 0
 +#Weedle#, 40, 35, 30, 50, 20, 20, Bug, Poison, 255, 52, (0 0 0 1 0 0), ????????, ????????, "50% Male & 50% Female", 15, 50, "Medium Fast", Bug, Bug, "Shield Dust", -------, 0, (Red true), "Run Away", 0
 +#Kakuna#, 45, 25, 50, 35, 25, 25, Bug, Poison, 120, 71, (0 0 2 0 0 0), ????????, ????????, "50% Male & 50% Female", 15, 50, "Medium Fast", Bug, Bug, "Shed Skin", -------, 0, (Red true), "Shed Skin", 0
 +#Beedrill#, 95, 125, 71, 109, 20, 80, Bug, Poison, 45, 159, (0 2 0 0 0 1), ????????, "Poison Barb", "50% Male & 50% Female", 15, 50, "Medium Fast", Bug, Bug, Swarm, -------, 0, (Red true), Sniper, 0
@@ -288,7 +288,7 @@
 +#Mightyena#, 75, 125, 70, 90, 40, 100, Dark, Dark, 127, 128, (0 2 0 0 0 0), ????????, "Sitrus Berry", "50% Male & 50% Female", 15, 50, "Medium Fast", Field, Field, Intimidate, "Strong Jaw", 0, (Red true), "Dark Aura", 0
 +#Zigzagoon#, 38, 30, 41, 60, 30, 41, Normal, Normal, 255, 60, (0 0 0 1 0 0), ????????, Revive, "50% Male & 50% Female", 15, 50, "Medium Fast", Field, Field, Pickup, Gluttony, 0, (Red true), "Quick Feet", 0
 +#Linoone#, 78, 70, 61, 100, 50, 61, Normal, Normal, 90, 128, (0 0 0 2 0 0), ????????, "Max Revive", "50% Male & 50% Female", 15, 50, "Medium Fast", Field, Field, Pickup, Gluttony, 0, (Red true), "Quick Feet", 0
-+#Wurmple#, 45, 45, 35, 20, 20, 30, Bug, Bug, 255, 54, (1 0 0 0 0 0), ????????, BrightPowder, "50% Male & 50% Female", 15, 50, "Medium Fast", Bug, Bug, "Shield Dust", -------, 0, (Red true), "Run Away", 0
++#Wurmple#, 45, 45, 35, 20, 20, 30, Bug, Bug, 255, 54, (1 0 0 0 0 0), ????????, "Bright Dust", "50% Male & 50% Female", 15, 50, "Medium Fast", Bug, Bug, "Shield Dust", -------, 0, (Red true), "Run Away", 0
 +#Silcoon#, 50, 35, 55, 15, 25, 25, Bug, Bug, 120, 72, (0 0 2 0 0 0), ????????, ????????, "50% Male & 50% Female", 15, 50, "Medium Fast", Bug, Bug, "Shed Skin", -------, 0, (Red true), "Shed Skin", 0
 +#Beautifly#, 60, 75, 50, 65, 100, 50, Bug, Flying, 45, 161, (0 0 0 0 3 0), ????????, "Shed Shell", "50% Male & 50% Female", 15, 50, "Medium Fast", Bug, Bug, Swarm, -------, 0, (Red true), Rivalry, 0
 +#Cascoon#, 50, 35, 55, 15, 25, 25, Bug, Bug, 120, 72, (0 0 2 0 0 0), ????????, ????????, "50% Male & 50% Female", 15, 50, "Medium Fast", Bug, Bug, "Shed Skin", -------, 0, (Red true), "Shed Skin", 0
@@ -384,8 +384,8 @@
 +#Lairon#, 60, 90, 140, 40, 50, 50, Steel, Rock, 90, 152, (0 0 2 0 0 0), ????????, "Hard Stone", "50% Male & 50% Female", 35, 35, Slow, Monster, Monster, Sturdy, "Rock Head", 0, (Red true), "Heavy Metal", 0
 +#Aggron#, 70, 110, 180, 50, 60, 60, Steel, Rock, 45, 205, (0 0 3 0 0 0), ????????, "Hard Stone", "50% Male & 50% Female", 35, 35, Slow, Monster, Monster, Sturdy, "Rock Head", 0, (Red true), "Heavy Metal", 0
 +#Castform#, 70, 70, 70, 70, 70, 70, Normal, Normal, 45, 145, (1 0 0 0 0 0), ????????, "Mystic Water", "50% Male & 50% Female", 25, 50, "Medium Fast", Fairy, Amorphous, Forecast, -------, 0, (Red true), -------, 0
-+#Volbeat#, 65, 73, 75, 85, 47, 85, Bug, Bug, 150, 146, (0 0 0 1 0 0), ????????, BrightPowder, "100% Male", 15, 50, Erratic, Bug, Human-Like, Illuminate, Swarm, 0, (Red true), Prankster, 0
-+#Illumise#, 65, 47, 75, 85, 73, 85, Bug, Bug, 150, 146, (0 0 0 1 0 0), ????????, BrightPowder, "100% Female", 15, 50, Fluctuating, Bug, Human-Like, Oblivious, "Tinted Lens", 0, (Red true), Prankster, 0
++#Volbeat#, 65, 73, 75, 85, 47, 85, Bug, Bug, 150, 146, (0 0 0 1 0 0), ????????, "Bright Dust", "100% Male", 15, 50, Erratic, Bug, Human-Like, Illuminate, Swarm, 0, (Red true), Prankster, 0
++#Illumise#, 65, 47, 75, 85, 73, 85, Bug, Bug, 150, 146, (0 0 0 1 0 0), ????????, "Bright Dust", "100% Female", 15, 50, Fluctuating, Bug, Human-Like, Oblivious, "Tinted Lens", 0, (Red true), Prankster, 0
 +#Lileep#, 66, 41, 77, 23, 61, 87, Rock, Grass, 45, 99, (0 0 0 0 0 1), ????????, "Big Root", "87% Male", 30, 50, Erratic, Water3, Water3, "Suction Cups", -------, 0, (Red true), "Storm Drain", 0
 +#Cradily#, 86, 81, 97, 43, 81, 107, Rock, Grass, 45, 199, (0 0 0 0 0 2), ????????, "Big Root", "87% Male", 30, 50, Erratic, Water3, Water3, "Suction Cups", -------, 0, (Red true), "Storm Drain", 0
 +#Anorith#, 45, 95, 50, 75, 40, 50, Rock, Bug, 45, 99, (0 1 0 0 0 0), ????????, ????????, "87% Male", 30, 50, Erratic, Water3, Water3, "Battle Armor", -------, 0, (Red true), "Swift Swim", 0
@@ -1246,10 +1246,10 @@
 +#Snorlax~2#, 160, 110, 65, 30, 65, 110, Normal, Normal, 25, 213, (2 0 0 0 0 0), ????????, Leftovers, "87% Male", 40, 50, Slow, Monster, Monster, Immunity, "Thick Fat", 0, (Red true), Gluttony, 0
 +#Garbodor~2#, 80, 95, 82, 75, 60, 82, Poison, Poison, 60, 166, (0 2 0 0 0 0), ????????, Nugget, "50% Male & 50% Female", 20, 50, "Medium Fast", Mineral, Mineral, Stench, "Weak Armor", 0, (Red true), Aftermath, 0
 +#Melmetal~2#, 135, 143, 143, 34, 80, 65, Steel, Steel, 3, 199, (0 3 0 0 0 0), ????????, ????????, Genderless, 120, 0, Slow, Undiscovered, Undiscovered, "Iron Fist", -------, 0, (Red true), -------, 0
-+#Rillaboom~2#, 100, 125, 90, 85, 60, 70, Grass, Grass, 45, 210, (0 3 0 0 0 0), ????????, ????????, "87% Male", 20, 50, "Medium Slow", Field, Grass, Overgrow, -------, 0, (Red true), "Grassy Surge", 0
-+#Cinderace~2#, 80, 116, 75, 119, 65, 75, Fire, Fire, 45, 210, (0 0 0 3 0 0), ????????, ????????, "87% Male", 20, 50, "Medium Slow", Field, Human-Like, Blaze, -------, 0, (Red true), Protean, 0
-+#Inteleon~2#, 70, 85, 65, 120, 125, 65, Water, Water, 45, 210, (0 0 0 3 0 0), ????????, ????????, "87% Male", 20, 50, "Medium Slow", Water1, Field, Torrent, -------, 0, (Red true), Sniper, 0
-+#Corvknight~2#, 98, 87, 105, 67, 53, 85, Flying, Steel, 45, 175, (0 0 3 0 0 0), ????????, ????????, "50% Male & 50% Female", 15, 50, "Medium Slow", Flying, Flying, Pressure, Unnerve, 0, (Red true), "Mirror Armor", 0
++#Rillaboom~2#, 100, 175, 123, 56, 60, 116, Grass, Grass, 45, 210, (0 3 0 0 0 0), ????????, ????????, "87% Male", 20, 50, "Medium Slow", Field, Grass, Overgrow, -------, 0, (Red true), "Grassy Surge", 0
++#Cinderace~2#, 80, 164, 104, 142, 35, 105, Fire, Fire, 45, 210, (0 0 0 3 0 0), ????????, ????????, "87% Male", 20, 50, "Medium Slow", Field, Human-Like, "Serene Grace", -------, 0, (Red true), -------, 0
++#Inteleon~2#, 70, 70, 90, 175, 135, 90, Water, Water, 45, 210, (0 0 0 3 0 0), ????????, ????????, "87% Male", 20, 50, "Medium Slow", Water1, Field, Sniper, -------, 0, (Red true), -------, 0
++#Corvknight~2#, 98, 92, 145, 77, 53, 135, Flying, Steel, 45, 175, (0 0 3 0 0 0), ????????, ????????, "50% Male & 50% Female", 15, 50, "Medium Slow", Flying, Flying, Pressure, Unnerve, 0, (Red true), "Mirror Armor", 0
 +#Orbeetle~2#, 60, 45, 110, 90, 80, 120, Bug, Psychc, 45, 186, (0 0 0 0 0 3), ????????, "Psychic Seed", "50% Male & 50% Female", 15, 50, "Medium Fast", Bug, Bug, Swarm, Frisk, 0, (Red true), Telepathy, 0
 +#Drednaw~2#, 90, 115, 90, 74, 48, 68, Water, Rock, 75, 170, (0 2 0 0 0 0), ????????, ????????, "50% Male & 50% Female", 20, 50, "Medium Fast", Monster, Water1, "Strong Jaw", "Shell Armor", 0, (Red true), "Swift Swim", 0
 +#Coalossal~2#, 110, 80, 120, 30, 80, 90, Rock, Fire, 45, 177, (0 0 3 0 0 0), ????????, ????????, "50% Male & 50% Female", 15, 50, "Medium Slow", Mineral, Mineral, "Steam Engine", "Flame Body", 0, (Red true), "Flash Fire", 0

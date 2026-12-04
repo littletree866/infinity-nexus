@@ -232,7 +232,7 @@ body.modal-open { overflow: hidden; }
 .stat-arrow {
     text-align: center;
     font-size: 11px;
-    display: none; 
+    display: none;
 }
 
 .compare-col .stat-arrow {
@@ -252,89 +252,98 @@ body.modal-open { overflow: hidden; }
 .info-box { background: var(--panel2); padding: 13px; border-radius: 7px; }
 .info-box small { color: var(--muted); display: block; margin-bottom: 6px; }
 .info-box strong { text-transform: capitalize; }
-.info-box .detail-height, 
+
+.info-box .detail-height,
 .info-box .detail-weight,
-.info-box [class*="cmp-height-"], 
-.info-box [class*="cmp-weight-"] { 
-    text-transform: none; 
+.info-box .cmp-height,
+.info-box .cmp-weight {
+    text-transform: none;
 }
 
 .empty { text-align: center; padding: 60px 10px; color: var(--muted); display: none; }
 
-/* --- NEW EVOLUTION TREE LAYOUT --- */
-
-.evo-tree-container {
+.evo-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px;
     background: var(--panel2);
     border-radius: 8px;
-    padding: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow-x: auto;
-    width: 100%;
 }
 
-.evo-tree-row {
+.evo-item {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
-    gap: 0;
-}
-
-.evo-tree-node {
-    display: flex;
-    align-items: center;
-    height: 100%;
-}
-
-/* The box around the sprite */
-.evo-box {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    gap: 4px;
+    padding: 8px;
+    border-radius: 6px;
+    min-width: 90px;
     cursor: pointer;
-    transition: 0.15s;
-    position: relative;
+    transition: background 0.15s;
 }
 
-.evo-box:hover {
-    border-color: var(--green);
-    background: var(--panel2);
+.evo-item:hover { background: rgba(255, 255, 255, 0.05); }
+
+.evo-current {
+    background: rgba(88, 199, 123, 0.15);
+    outline: 1px solid var(--green);
 }
 
-.evo-box.current {
-    outline: 2px solid var(--green);
-}
-
-.evo-box img {
+.evo-sprite {
     width: 72px;
     height: 72px;
     object-fit: contain;
+    image-rendering: auto;
 }
 
-/* The connecting arrows */
-.evo-tree-arrow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    font-size: 18px;
+.evo-name {
+    font-size: 12px;
     color: var(--text);
-    flex-shrink: 0;
+    text-align: center;
+    text-transform: capitalize;
 }
 
-/* Vertical branch container for splits */
-.evo-tree-branch {
+.evo-arrow {
+    font-size: 15px;
+    color: var(--muted);
+    align-self: center;
+}
+
+/* Branch evolution layout */
+.evo-branch-wrap { width: 100%; }
+
+.evo-branch-root,
+.evo-branch-subroot {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    align-items: center;
+    gap: 4px;
 }
 
-/* --- COMPARE & ACTIONS --- */
+.evo-branch-column {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.evo-branch-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: var(--panel2);
+    border-radius: 8px;
+    padding: 8px;
+    border: 1px solid var(--border);
+}
+
+.evo-arrow-down { font-size: 15px; color: var(--muted); margin: 4px 0; }
 
 .detail-actions { margin: 14px 0 4px; }
 .detail-actions .cmp-btn { width: 100%; padding: 10px 0; cursor: pointer; }
@@ -412,9 +421,8 @@ body.modal-open { overflow: hidden; }
     header { padding: 18px; }
     .detail { padding: 15px; }
     .detail-panel { max-height: calc(100vh - 30px); padding: 18px; }
-    
-    .evo-box img { width: 56px; height: 56px; }
-    
+    .evo-sprite { width: 56px; height: 56px; }
+    .evo-item { min-width: 70px; padding: 6px; }
     .compare-grid { grid-template-columns: 1fr; }
     .compare-col .cmp-head img { width: 100px; height: 100px; }
 }

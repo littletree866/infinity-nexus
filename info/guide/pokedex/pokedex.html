@@ -22,20 +22,10 @@
 
     <div class="search-area">
         <input type="text" id="search" placeholder="Search Pokémon by name or dex number...">
-        <select id="stage-filter">
-            <option value="all">Stage: All</option>
-            <option value="none">Stage: No Evolution</option>
-            <option value="first">Stage: 1st Stage</option>
-            <option value="middle">Stage: 2nd Stage</option>
-            <option value="final">Stage: Final</option>
-        </select>
         <select id="sort">
-            <option value="number-asc">Sort: Pokédex Number ↑</option>
-            <option value="number-desc">Sort: Pokédex Number ↓</option>
-            <option value="name-asc">Sort: Name A-Z</option>
-            <option value="name-desc">Sort: Name Z-A</option>
-            <option value="bst-asc">Sort: Base Stat Total Low → High</option>
-            <option value="bst-desc">Sort: Base Stat Total High → Low</option>
+            <option value="number">Sort: Pokédex Number</option>
+            <option value="name">Sort: Name</option>
+            <option value="bst">Sort: Base Stat Total</option>
         </select>
     </div>
 
@@ -82,6 +72,7 @@
     </div>
 
 </div>
+
 <script src="pokedex.js"></script>
 </body>
 </html>

@@ -7,106 +7,134 @@
   <link rel="icon" href="../../icon.jpg" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="towerdefense.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="towerdefense.css">
 </head>
 <body>
   <div id="homeScreen">
-    <h1 class="game-title">TOWER DEFENSE</h1>
-    <button class="home-button" id="play-btn">▶ PLAY</button>
-    <button class="home-button" id="info-btn">INFO</button>
+    <h1 class="game-title">Tower Defense</h1>
+    <button class="home-button" id="play-btn">▶ Play</button>
+    <button class="home-button" id="settings-btn">⚙ Settings</button>
+    <button class="home-button" id="info-btn">Info</button>
   </div>
-  <div id="difficultyScreen">
-    <h2 class="map-selection-title">SELECT DIFFICULTY</h2>
+
+  <div id="settingsScreen" class="screen-overlay">
+    <h2 class="map-selection-title">Settings</h2>
+    <div class="settings-panel">
+      <div class="settings-group">
+        <h3>Graphics</h3>
+        <label class="setting-row"><span>Shadows & Glow</span><input type="checkbox" id="glowToggle" checked></label>
+        <label class="setting-row"><span>Particle Effects</span><input type="checkbox" id="particleToggle" checked></label>
+      </div>
+      <div class="settings-group">
+        <h3>Gameplay</h3>
+        <label class="setting-row"><span>Auto-Start Next Wave</span><input type="checkbox" id="settingAutoNext"></label>
+        <label class="setting-row"><span>Show Damage Numbers</span><input type="checkbox" id="damageToggle" checked></label>
+        <label class="setting-row"><span>Screen Shake</span><input type="checkbox" id="shakeToggle" checked></label>
+      </div>
+      <div class="settings-group">
+        <h3>Difficulty Preset</h3>
+        <div class="diff-presets">
+          <button class="diff-preset" data-diff="easy">Easy</button>
+          <button class="diff-preset active" data-diff="normal">Normal</button>
+          <button class="diff-preset" data-diff="hard">Hard</button>
+        </div>
+      </div>
+    </div>
+    <button id="settings-back" class="home-button secondary-home-button">Back</button>
+  </div>
+
+  <div id="difficultyScreen" class="screen-overlay">
+    <h2 class="map-selection-title">Select Difficulty</h2>
     <div class="maps-container difficulty-list">
       <div class="diff-option" data-diff="easy">Easy</div>
       <div class="diff-option active" data-diff="normal">Normal</div>
       <div class="diff-option" data-diff="hard">Hard</div>
     </div>
-    <button id="difficulty-next" class="home-button compact-home-button">NEXT →</button>
-    <button id="difficulty-back" class="home-button secondary-home-button">BACK</button>
+    <button id="difficulty-next" class="home-button compact-home-button">Next →</button>
+    <button id="difficulty-back" class="home-button secondary-home-button">Back</button>
   </div>
-  <div id="mapSelection">
-    <h2 class="map-selection-title">SELECT A MAP</h2>
+
+  <div id="mapSelection" class="screen-overlay">
+    <h2 class="map-selection-title">Select a Map</h2>
     <div class="maps-container">
       <div class="map-option active" data-map="forest">
-        <div class="map-preview forest-preview"></div>
-        <div class="map-name">FOREST</div>
+        <div class="map-preview forest-preview"><div class="map-difficulty-badge">Easy</div></div>
+        <div class="map-name">Forest</div>
       </div>
       <div class="map-option" data-map="desert">
-        <div class="map-preview desert-preview"></div>
-        <div class="map-name">DESERT</div>
+        <div class="map-preview desert-preview"><div class="map-difficulty-badge">Medium</div></div>
+        <div class="map-name">Desert</div>
       </div>
       <div class="map-option" data-map="arctic">
-        <div class="map-preview arctic-preview"></div>
-        <div class="map-name">ARCTIC</div>
+        <div class="map-preview arctic-preview"><div class="map-difficulty-badge">Hard</div></div>
+        <div class="map-name">Arctic</div>
       </div>
       <div class="map-option" data-map="volcano">
-        <div class="map-preview volcano-preview"></div>
-        <div class="map-name">VOLCANO</div>
+        <div class="map-preview volcano-preview"><div class="map-difficulty-badge">Extreme</div></div>
+        <div class="map-name">Volcano</div>
       </div>
     </div>
-    <button id="start-map-btn" class="home-button compact-home-button">START GAME</button>
-    <button id="map-back" class="home-button secondary-home-button">BACK</button>
+    <button id="start-map-btn" class="home-button compact-home-button">Start Game</button>
+    <button id="map-back" class="home-button secondary-home-button">Back</button>
   </div>
+
   <div id="gameContainer">
     <canvas id="gameCanvas" width="1200" height="700"></canvas>
     <div id="tileInfo">Tile (0,0) | Selected: none</div>
-    <div id="instructions">1-6 towers · P pause · ESC cancel · click tower to upgrade/sell</div>
+    <div id="instructions">1-6 towers · Space pause · F fast-forward · ESC cancel</div>
+    
+    <!-- On-Map Upgrade Wheel -->
+    <div id="towerWheel" class="tower-wheel">
+      <div class="wheel-ring"></div>
+      <button class="wheel-btn upgrade-btn" id="wheelUpgradeBtn">⬆<br><span id="wheelUpgradeCost">$0</span></button>
+      <button class="wheel-btn sell-btn" id="wheelSellBtn">💰<br><span id="wheelSellValue">$0</span></button>
+      <button class="wheel-btn close-btn" id="wheelCloseBtn">✖</button>
+    </div>
+
     <div id="gameOver" class="game-overlay">
-      <h2>GAME OVER</h2>
+      <h2>Game Over</h2>
       <p id="finalScore" class="gameover-wave">Wave: 0</p>
       <p class="gameover-detail">Enemies defeated: <span id="finalEnemies" class="gameover-accent">0</span></p>
       <p class="gameover-detail">Money earned: <span id="finalMoney" class="gameover-gold">0</span></p>
-      <button class="restart-btn" id="gameover-back">BACK</button>
+      <button class="restart-btn" id="gameover-back">Back</button>
     </div>
     <div id="victoryScreen" class="game-overlay">
-      <h2>VICTORY</h2>
+      <h2>Victory</h2>
       <p class="victory-detail">All 50 waves cleared!</p>
       <p class="victory-detail">Score: <span id="finalScoreVictory" class="gameover-gold">0</span></p>
-      <button class="restart-btn" id="gameover-back">BACK</button>
+      <button class="restart-btn" id="victory-back">Back</button>
     </div>
   </div>
+
   <div id="ui">
-    <h2><span id="currentMapName">Forest</span> · <span id="currentDiffName">Normal</span></h2>
-    <div class="panel">
-      <div class="stats-grid tower-action-grid">
-        <div class="stat"><div class="label">Wave</div><div class="value" id="waveDisp">1</div></div>
-        <div class="stat"><div class="label">Enemies</div><div class="value" id="enemyDisp">0</div></div>
-        <div class="stat"><div class="label">Health</div><div class="value" id="healthDisp">20</div></div>
-        <div class="stat"><div class="label">Money</div><div class="value" id="moneyDisp">$100</div></div>
-      </div>
-      <div class="button-group">
-        <button id="startWaveBtn" class="actionButton">▶ START WAVE</button>
-        <button id="pauseBtn" class="actionButton">⏸ PAUSE</button>
-      </div>
-      <div class="wave-info">
-        <label class="checkbox-label"><input id="autoNext" type="checkbox"> ▶ AUTO-START</label>
+    <div class="ui-header">
+      <h2><span id="currentMapName">Forest</span> · <span id="currentDiffName">Normal</span></h2>
+      <div class="ui-top-stats">
+        <div class="stat-badge">Wave <span id="waveDisp">1</span></div>
+        <div class="stat-badge health">Health: <span id="healthDisp">20</span></div>
+        <div class="stat-badge money">Money: <span id="moneyDisp">$100</span></div>
+        <div class="stat-badge">Enemies: <span id="enemyDisp">0 +0</span></div>
       </div>
     </div>
-    <div class="panel">
-      <h3>TOWERS</h3>
-      <button class="towerButton" data-tower="basic" id="towerBtn-basic">Basic <span class="tower-cost" id="cost-basic">$30</span></button>
-      <button class="towerButton" data-tower="sniper" id="towerBtn-sniper">Sniper <span class="tower-cost" id="cost-sniper">$70</span></button>
-      <button class="towerButton" data-tower="frost" id="towerBtn-frost">Frost <span class="tower-cost" id="cost-frost">$70</span></button>
-      <button class="towerButton" data-tower="bomb" id="towerBtn-bomb">Bomb <span class="tower-cost" id="cost-bomb">$125</span></button>
-      <button class="towerButton" data-tower="flame" id="towerBtn-flame">Flame <span class="tower-cost" id="cost-flame">$160</span></button>
-      <button class="towerButton" data-tower="tesla" id="towerBtn-tesla">Tesla <span class="tower-cost" id="cost-tesla">$200</span></button>
+    
+    <div class="wave-controls">
+      <button id="startWaveBtn" class="actionButton start">▶ Start Wave</button>
+      <button id="speedBtn" class="actionButton speed">⏩ 1x</button>
+      <button id="pauseBtn" class="actionButton pause">⏸ Pause</button>
     </div>
-    <div class="panel" id="towerActionPanel">
-      <h3>Selected Tower · <span id="selectedTowerType" class="selected-tower-type"></span></h3>
-      <div class="stats-grid tower-action-grid" >
-        <div class="stat"><div class="label">Level</div><div class="value" id="selLevel">1</div></div>
-        <div class="stat"><div class="label">DMG</div><div class="value" id="selDmg">0</div></div>
-        <div class="stat"><div class="label">Range</div><div class="value" id="selRange">0</div></div>
-      </div>
-      <div class="sell-upgrade-panel">
-        <button class="actionButton" id="upgradeBtn">⬆ UPGRADE (<span id="upgradeCost">0</span>)</button>
-        <button class="actionButton" id="sellBtn">💰 SELL (<span id="sellValue">0</span>)</button>
-      </div>
+    <div class="wave-info">
+      <label class="checkbox-label"><input id="autoNext" type="checkbox"> Auto-Start Next Wave</label>
     </div>
-    <button class="back-button" id="quit-btn">QUIT TO MENU</button>
+
+    <div class="panel towers-panel">
+      <h3>Available Towers</h3>
+      <div id="towerList" class="tower-list"></div>
+    </div>
+    
+    <button class="back-button" id="quit-btn">Quit to Menu</button>
   </div>
-    <script src="towerdefense.js" defer></script>
+
+  <script src="towerdefense.js" defer></script>
 </body>
 </html>

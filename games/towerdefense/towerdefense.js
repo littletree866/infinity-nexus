@@ -1338,36 +1338,44 @@ function drawMapFeatures() {
             seededRandom(decorationX, decorationY, 6) * 7;
 
           ctx.fillStyle = '#4a3423';
-          ctx.fillRect(
-            centerX - 2.5,
-            centerY + 4,
-            5,
-            treeSize * 0.35
-          );
+          ctx.fillRect(centerX - 2.5, centerY + treeSize * 0.2, 5, treeSize * 0.9);
 
-          ctx.fillStyle = seededRandom(decorationX, decorationY, 7) > 0.5
-            ? '#315f32'
-            : '#3a7138';
+          ctx.fillStyle = '#2f6a3a';
           ctx.beginPath();
-          ctx.moveTo(centerX, centerY - treeSize * 0.95);
-          ctx.lineTo(centerX + treeSize * 0.72, centerY + 5);
-          ctx.lineTo(centerX - treeSize * 0.72, centerY + 5);
-          ctx.closePath();
+          ctx.arc(centerX, centerY, treeSize, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.fillStyle = seededRandom(decorationX, decorationY, 9) > 0.5
-            ? '#3f793e'
-            : '#4a8445';
+          ctx.fillStyle = '#3f7a4a';
           ctx.beginPath();
-          ctx.moveTo(
-            centerX + seededRandom(decorationX, decorationY, 10) * 3 - 1,
-            centerY - treeSize * 0.68
+          ctx.arc(
+            centerX - treeSize * 0.3,
+            centerY - treeSize * 0.3,
+            treeSize * 0.6,
+            0,
+            Math.PI * 2
           );
-          ctx.lineTo(centerX + treeSize * 0.52, centerY + 2);
-          ctx.lineTo(centerX - treeSize * 0.48, centerY + 2);
-          ctx.closePath();
           ctx.fill();
         }
+      }
+    }
+  }
+
+  if (mapData.features.includes('bushes')) {
+    for (let tileY = 2; tileY < ROWS - 2; tileY += 5) {
+      for (let tileX = 2; tileX < COLS - 2; tileX += 6) {
+        if (seededRandom(tileX, tileY, 10) < 0.55) {
+          continue;
+        }
+
+        const centerX = tileX * TILE + TILE / 2;
+        const centerY = tileY * TILE + TILE / 2;
+
+        ctx.fillStyle = '#2a5a32';
+        ctx.beginPath();
+        ctx.arc(centerX - 6, centerY, 7, 0, Math.PI * 2);
+        ctx.arc(centerX + 6, centerY, 7, 0, Math.PI * 2);
+        ctx.arc(centerX, centerY - 5, 8, 0, Math.PI * 2);
+        ctx.fill();
       }
     }
   }
@@ -1375,33 +1383,35 @@ function drawMapFeatures() {
   if (mapData.features.includes('cacti')) {
     for (let tileY = 1; tileY < ROWS - 1; tileY += 4) {
       for (let tileX = 1; tileX < COLS - 1; tileX += 5) {
-        if (seededRandom(tileX, tileY, 21) < 0.35) {
+        if (seededRandom(tileX, tileY, 20) < 0.7) {
           continue;
         }
 
-        if (!canDecorate(tileX, tileY)) {
+        const centerX = tileX * TILE + TILE / 2;
+        const centerY = tileY * TILE + TILE / 2;
+
+        ctx.fillStyle = '#3f8a4a';
+        ctx.fillRect(centerX - 3, centerY - 10, 6, 20);
+        ctx.fillRect(centerX - 10, centerY - 5, 8, 4);
+        ctx.fillRect(centerX + 2, centerY, 8, 4);
+      }
+    }
+  }
+
+  if (mapData.features.includes('rocks')) {
+    for (let tileY = 1; tileY < ROWS - 1; tileY += 4) {
+      for (let tileX = 1; tileX < COLS - 1; tileX += 4) {
+        if (seededRandom(tileX, tileY, 30) < 0.75) {
           continue;
         }
 
-        const centerX = tileX * TILE + TILE / 2 +
-          (seededRandom(tileX, tileY, 22) - 0.5) * 10;
-        const centerY = tileY * TILE + TILE / 2 +
-          (seededRandom(tileX, tileY, 23) - 0.5) * 8;
+        const centerX = tileX * TILE + TILE / 2;
+        const centerY = tileY * TILE + TILE / 2;
 
-        ctx.fillStyle = '#527d43';
-        ctx.fillRect(centerX - 3, centerY - 12, 6, 22);
-        ctx.fillRect(centerX - 9, centerY - 5, 7, 5);
-        ctx.fillRect(centerX + 2, centerY - 9, 7, 5);
-
-        ctx.fillStyle = '#82a76b';
-        ctx.fillRect(centerX - 1, centerY - 10, 2, 18);
-
-        if (seededRandom(tileX, tileY, 24) > 0.55) {
-          ctx.fillStyle = '#d0be7a';
-          ctx.beginPath();
-          ctx.arc(centerX, centerY - 13, 2.5, 0, Math.PI * 2);
-          ctx.fill();
-        }
+        ctx.fillStyle = '#6a6a6a';
+        ctx.beginPath();
+        ctx.ellipse(centerX, centerY, 9, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
       }
     }
   }
@@ -1409,47 +1419,48 @@ function drawMapFeatures() {
   if (mapData.features.includes('pines')) {
     for (let tileY = 1; tileY < ROWS - 1; tileY += 3) {
       for (let tileX = 1; tileX < COLS - 1; tileX += 4) {
-        if (seededRandom(tileX, tileY, 31) < 0.62) {
+        if (seededRandom(tileX, tileY, 40) < 0.7) {
           continue;
         }
 
-        const decorationX = tileX +
-          (seededRandom(tileX, tileY, 32) > 0.5 ? 1 : -1);
+        const centerX = tileX * TILE + TILE / 2;
+        const centerY = tileY * TILE + TILE / 2;
 
-        if (!canDecorate(decorationX, tileY)) {
-          continue;
-        }
-
-        const centerX = decorationX * TILE + TILE / 2 +
-          (seededRandom(decorationX, tileY, 33) - 0.5) * 9;
-        const centerY = tileY * TILE + TILE / 2 +
-          (seededRandom(decorationX, tileY, 34) - 0.5) * 7;
-        const pineHeight = 15 + seededRandom(decorationX, tileY, 35) * 9;
-
-        ctx.fillStyle = '#405044';
-        ctx.fillRect(centerX - 2, centerY + 5, 4, 8);
-
-        ctx.fillStyle = seededRandom(decorationX, tileY, 36) > 0.5
-          ? '#315d58'
-          : '#3b6861';
-
-        for (let layer = 0; layer < 3; layer += 1) {
-          const top = centerY - pineHeight + layer * 5;
-          const width = pineHeight * 0.38 - layer * 0.7;
-
-          ctx.beginPath();
-          ctx.moveTo(centerX, top);
-          ctx.lineTo(centerX + width, centerY + layer * 5 + 3);
-          ctx.lineTo(centerX - width, centerY + layer * 5 + 3);
-          ctx.closePath();
-          ctx.fill();
-        }
-
-        ctx.fillStyle = '#d8edf0aa';
+        ctx.fillStyle = '#3a5a4a';
         ctx.beginPath();
-        ctx.moveTo(centerX, centerY - pineHeight);
-        ctx.lineTo(centerX + 4, centerY - pineHeight + 7);
-        ctx.lineTo(centerX - 4, centerY - pineHeight + 7);
+        ctx.moveTo(centerX, centerY - 14);
+        ctx.lineTo(centerX - 8, centerY + 8);
+        ctx.lineTo(centerX + 8, centerY + 8);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff55';
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY - 14);
+        ctx.lineTo(centerX - 3, centerY - 2);
+        ctx.lineTo(centerX + 3, centerY - 2);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+  }
+
+  if (mapData.features.includes('ice')) {
+    for (let tileY = 1; tileY < ROWS - 1; tileY += 5) {
+      for (let tileX = 1; tileX < COLS - 1; tileX += 5) {
+        if (seededRandom(tileX, tileY, 50) < 0.6) {
+          continue;
+        }
+
+        const centerX = tileX * TILE + TILE / 2;
+        const centerY = tileY * TILE + TILE / 2;
+
+        ctx.fillStyle = '#d0f0ff88';
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY - 8);
+        ctx.lineTo(centerX + 6, centerY);
+        ctx.lineTo(centerX, centerY + 8);
+        ctx.lineTo(centerX - 6, centerY);
         ctx.closePath();
         ctx.fill();
       }
@@ -1458,781 +1469,523 @@ function drawMapFeatures() {
 
   if (mapData.features.includes('lava')) {
     for (let tileY = 1; tileY < ROWS - 1; tileY += 4) {
-      for (let tileX = 1; tileX < COLS - 1; tileX += 5) {
-        if (seededRandom(tileX, tileY, 41) < 0.72) {
+      for (let tileX = 1; tileX < COLS - 1; tileX += 4) {
+        if (seededRandom(tileX, tileY, 60) < 0.7) {
           continue;
         }
 
-        if (!canDecorate(tileX, tileY)) {
-          continue;
-        }
+        const centerX = tileX * TILE + TILE / 2;
+        const centerY = tileY * TILE + TILE / 2;
 
-        const centerX = tileX * TILE + TILE / 2 +
-          (seededRandom(tileX, tileY, 42) - 0.5) * 12;
-        const centerY = tileY * TILE + TILE / 2 +
-          (seededRandom(tileX, tileY, 43) - 0.5) * 10;
-
-        ctx.fillStyle = '#aa3218';
+        ctx.fillStyle = '#ff440088';
         ctx.beginPath();
-        ctx.ellipse(
-          centerX,
-          centerY,
-          8 + seededRandom(tileX, tileY, 44) * 5,
-          4 + seededRandom(tileX, tileY, 45) * 3,
-          seededRandom(tileX, tileY, 46) * 0.5,
-          0,
-          Math.PI * 2
-        );
+        ctx.ellipse(centerX, centerY, 10, 6, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = '#ff6a18';
+        ctx.fillStyle = '#ffaa0066';
         ctx.beginPath();
-        ctx.ellipse(centerX, centerY, 5, 2.5, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#ffc34a';
-        ctx.beginPath();
-        ctx.arc(centerX, centerY, 1.8, 0, Math.PI * 2);
+        ctx.ellipse(centerX, centerY, 5, 3, 0, 0, Math.PI * 2);
         ctx.fill();
       }
     }
   }
 }
-function renderRegionalTowerList() {
-  const towerList = document.getElementById('towerList');
 
-  if (!towerList) {
-    return;
-  }
+// ===================== UI / TOWER PANEL =====================
 
-  const region = REGION_CONTENT[game.currentMap];
+const TOWER_LABELS = {
+  basic: 'Basic', sniper: 'Sniper', frost: 'Frost',
+  bomb: 'Bomb', flame: 'Flame', tesla: 'Tesla'
+};
 
-  towerList.innerHTML = region.towers.map((towerType) => {
-    const towerName = region.labels[towerType];
-    const towerCost = getTowerCost(towerType);
-
-    return `
-      <button
-        class="towerButton"
-        id="towerBtn-${towerType}"
-        data-tower="${towerType}"
-        title="Place ${towerName}"
-      >
-        <span>${towerName}</span>
-        <span class="tower-cost" id="cost-${towerType}">$${towerCost}</span>
-      </button>
-    `;
-  }).join('');
-
-  const towerButtons = towerList.querySelectorAll('[data-tower]');
-
-  towerButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      selectTower(button.dataset.tower);
-    });
+function buildTowerList() {
+  const list = document.getElementById('towerList');
+  if (!list) return;
+  list.innerHTML = '';
+  const available = REGION_CONTENT[game.currentMap]?.towers || ['basic'];
+  available.forEach((type, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'towerButton';
+    btn.dataset.type = type;
+    btn.innerHTML = `<span>${idx + 1}. ${REGION_CONTENT[game.currentMap].labels[type] || TOWER_LABELS[type]}</span>` +
+      `<span class="tower-cost">$${getTowerCost(type)}</span>`;
+    btn.addEventListener('click', () => selectTowerToPlace(type));
+    list.appendChild(btn);
   });
 }
 
-function getUpgradeCost(tower) {
-  if (tower.level >= 2) {
-    return 0;
+function selectTowerToPlace(type) {
+  if (game.placing === type) {
+    game.placing = null;
+    updateTowerButtons();
+    return;
   }
-
-  const nextLevel = tower.level + 1;
-  const nextStats = TOWER_STATS[tower.type][nextLevel];
-  const difficulty = DIFFICULTY[game.difficulty];
-
-  return Math.round(nextStats.cost * difficulty.towerCostMult);
+  game.placing = type;
+  game.selectedTower = null;
+  hideTowerWheel();
+  updateTowerButtons();
+  updateTowerActionPanel();
 }
 
 function updateTowerButtons() {
-  const towerButtons = document.querySelectorAll('.towerButton');
-
-  towerButtons.forEach((button) => {
-    const isActive = button.dataset.tower === game.placing;
-    button.classList.toggle('tower-button-active', isActive);
+  document.querySelectorAll('.towerButton').forEach(btn => {
+    btn.classList.toggle('tower-button-active', btn.dataset.type === game.placing);
   });
-}
-
-function selectTower(towerType) {
-  const region = REGION_CONTENT[game.currentMap];
-
-  if (!region.towers.includes(towerType)) {
-    return;
-  }
-
-  game.placing = towerType;
-  game.selectedTower = null;
-
-  updateTowerButtons();
-  updateTowerActionPanel();
 }
 
 function updateTowerActionPanel() {
-  const wheel = document.getElementById('towerWheel');
-  const tower = game.selectedTower;
+  // The on-map wheel is the primary UI for upgrades/selling.
+}
 
-  if (!wheel) {
-    return;
-  }
+function updateHUD() {
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  set('waveDisp', game.wave);
+  set('healthDisp', game.health);
+  set('moneyDisp', '$' + game.money);
+  set('enemyDisp', game.enemies.length + (game.toSpawn > 0 ? ' +' + game.toSpawn : ' +0'));
+  const mapEl = document.getElementById('currentMapName');
+  const diffEl = document.getElementById('currentDiffName');
+  if (mapEl) mapEl.textContent = MAPS[game.currentMap].name;
+  if (diffEl) diffEl.textContent = game.difficulty.charAt(0).toUpperCase() + game.difficulty.slice(1);
+}
 
-  if (!tower || !game.towers.includes(tower)) {
-    wheel.classList.remove('active');
-    return;
-  }
+// ===================== TOWER WHEEL =====================
 
-  const canvasRect = canvas.getBoundingClientRect();
-  const containerRect = document.getElementById('gameContainer').getBoundingClientRect();
-  const scaleX = canvasRect.width / canvas.width;
-  const scaleY = canvasRect.height / canvas.height;
+const wheel = document.getElementById('towerWheel');
+const wheelUpgradeBtn = document.getElementById('wheelUpgradeBtn');
+const wheelSellBtn = document.getElementById('wheelSellBtn');
+const wheelCloseBtn = document.getElementById('wheelCloseBtn');
 
-  wheel.style.left = `${canvasRect.left - containerRect.left + (tower.x * scaleX)}px`;
-  wheel.style.top = `${canvasRect.top - containerRect.top + (tower.y * scaleY)}px`;
-
-  const upgradeCost = getUpgradeCost(tower);
-  const upgradeCostLabel = document.getElementById('wheelUpgradeCost');
-  const sellValueLabel = document.getElementById('wheelSellValue');
-  const upgradeButton = document.getElementById('wheelUpgradeBtn');
-
-  if (tower.level >= 2) {
-    upgradeCostLabel.textContent = 'MAX';
-  } else {
-    upgradeCostLabel.textContent = `$${upgradeCost}`;
-  }
-
-  sellValueLabel.textContent = `$${tower.sellValue()}`;
-
-  const cannotUpgrade = tower.level >= 2 || game.money < upgradeCost;
-  upgradeButton.classList.toggle('disabled', cannotUpgrade);
-
+function showTowerWheel(tower) {
+  if (!wheel) return;
+  game.selectedTower = tower;
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = rect.width / canvas.width;
+  const scaleY = rect.height / canvas.height;
+  const px = rect.left + tower.x * scaleX;
+  const py = rect.top + tower.y * scaleY;
+  wheel.style.left = px + 'px';
+  wheel.style.top = py + 'px';
   wheel.classList.add('active');
-}
 
-function closeTowerWheel() {
-  game.selectedTower = null;
-  updateTowerActionPanel();
-}
+  const upCost = getUpgradeCost(tower);
+  const sellVal = tower.sellValue();
 
-function upgradeSelectedTower() {
-  const tower = game.selectedTower;
+  const upgradeCostEl = document.getElementById('wheelUpgradeCost');
+  const sellValueEl = document.getElementById('wheelSellValue');
+  if (upgradeCostEl) upgradeCostEl.textContent = tower.level >= 2 ? 'MAX' : '$' + upCost;
+  if (sellValueEl) sellValueEl.textContent = '$' + sellVal;
 
-  if (!tower || tower.level >= 2) {
-    return;
-  }
-
-  const upgradeCost = getUpgradeCost(tower);
-
-  if (game.money < upgradeCost) {
-    return;
-  }
-
-  game.money -= upgradeCost;
-  tower.totalSpent += upgradeCost;
-  tower.upgrade();
-
-  spawnParticles(tower.x, tower.y, '#7ae9d6', 22);
-  updateTowerActionPanel();
-}
-
-function sellSelectedTower() {
-  const tower = game.selectedTower;
-
-  if (!tower) {
-    return;
-  }
-
-  game.money += tower.sellValue();
-
-  const tileX = Math.floor(tower.x / TILE);
-  const tileY = Math.floor(tower.y / TILE);
-
-  if (tileMap[ty]?.[tx]) {
-    tileMap[ty][tx] = {
-      type: 'grass',
-      walkable: true,
-      grassVariant: (tileX + tileY) % 4
-    };
-  }
-
-  const towerIndex = game.towers.indexOf(tower);
-
-  if (towerIndex !== -1) {
-    game.towers.splice(towerIndex, 1);
-  }
-
-  spawnParticles(tower.x, tower.y, '#ffd966', 18);
-  closeTowerWheel();
-}
-
-function placeTower(worldX, worldY) {
-  if (!game.placing) {
-    return;
-  }
-
-  const tileX = Math.floor(worldX / TILE);
-  const tileY = Math.floor(worldY / TILE);
-  const tile = tileMap[tileY]?.[tileX];
-
-  if (!tile || tile.type !== 'grass' || !tile.walkable) {
-    spawnParticles(
-      tileX * TILE + TILE / 2,
-      tileY * TILE + TILE / 2,
-      '#ff6666',
-      8
-    );
-    return;
-  }
-
-  const towerCost = getTowerCost(game.placing);
-
-  if (game.money < towerCost) {
-    return;
-  }
-
-  const towerX = tileX * TILE + TILE / 2;
-  const towerY = tileY * TILE + TILE / 2;
-  const tower = new Tower(towerX, towerY, game.placing);
-
-  tower.totalSpent = towerCost;
-  game.towers.push(tower);
-  game.money -= towerCost;
-
-  tile.type = 'tower';
-  tile.walkable = false;
-  game.placing = null;
-
-  spawnParticles(
-    towerX,
-    towerY,
-    REGION_CONTENT[game.currentMap].accent,
-    16
-  );
-
+  wheelUpgradeBtn.classList.toggle('disabled', tower.level >= 2 || game.money < upCost);
+  wheelSellBtn.classList.remove('disabled');
   updateTowerButtons();
 }
 
-// Wave and speed controls
-function togglePause() {
-  if (game.gameOver || game.victory) {
+function hideTowerWheel() {
+  if (wheel) wheel.classList.remove('active');
+}
+
+function getUpgradeCost(tower) {
+  if (tower.level >= 2) return Infinity;
+  const nextLevel = tower.level + 1;
+  return Math.round(TOWER_STATS[tower.type][nextLevel].cost * DIFFICULTY[game.difficulty].towerCostMult);
+}
+
+wheelUpgradeBtn?.addEventListener('click', () => {
+  const t = game.selectedTower;
+  if (!t) return;
+  const cost = getUpgradeCost(t);
+  if (t.level >= 2 || game.money < cost) return;
+  game.money -= cost;
+  t.totalSpent += cost;
+  t.upgrade();
+  showTowerWheel(t);
+  updateHUD();
+});
+
+wheelSellBtn?.addEventListener('click', () => {
+  const t = game.selectedTower;
+  if (!t) return;
+  game.money += t.sellValue();
+  const tx = Math.floor(t.x / TILE), ty = Math.floor(t.y / TILE);
+  if (tileMap[ty]?.[tx]) tileMap[ty][tx] = { type: 'grass', walkable: true, grassVariant: (tx + ty) % 4 };
+  game.towers = game.towers.filter(x => x !== t);
+  game.selectedTower = null;
+  hideTowerWheel();
+  updateHUD();
+});
+
+wheelCloseBtn?.addEventListener('click', () => {
+  game.selectedTower = null;
+  hideTowerWheel();
+});
+
+// ===================== INPUT =====================
+
+canvas.addEventListener('mousemove', (e) => {
+  const rect = canvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+  const my = (e.clientY - rect.top) * (canvas.height / rect.height);
+  game.placingPos = { x: mx, y: my };
+  const tx = Math.floor(mx / TILE), ty = Math.floor(my / TILE);
+  const tile = tileMap[ty]?.[tx];
+  const tileInfo = document.getElementById('tileInfo');
+  if (tileInfo) {
+    tileInfo.textContent =
+      `Tile (${tx},${ty}) | ${tile?.type || 'out'} | Selected: ${game.placing || (game.selectedTower ? 'tower' : 'none')}`;
+  }
+});
+
+canvas.addEventListener('click', (e) => {
+  if (game.gameOver || game.victory) return;
+  const rect = canvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+  const my = (e.clientY - rect.top) * (canvas.height / rect.height);
+  const tx = Math.floor(mx / TILE), ty = Math.floor(my / TILE);
+
+  const clickedTower = game.towers.find(t => Math.hypot(t.x - mx, t.y - my) < 22);
+  if (clickedTower) {
+    game.placing = null;
+    showTowerWheel(clickedTower);
+    updateTowerButtons();
     return;
   }
 
-  game.paused = !game.paused;
-
-  const pauseButton = document.getElementById('pauseBtn');
-  pauseButton.textContent = game.paused ? '▶ Resume' : '⏸ Pause';
-}
-
-function toggleSpeed() {
-  if (game.speed === 1) {
-    game.speed = 2;
-  } else if (game.speed === 2) {
-    game.speed = 3;
-  } else {
-    game.speed = 1;
+  if (game.placing) {
+    if (!tileMap[ty]?.[tx] || tileMap[ty][tx].type !== 'grass') return;
+    const cost = getTowerCost(game.placing);
+    if (game.money < cost) return;
+    game.money -= cost;
+    game.towers.push(new Tower(mx, my, game.placing));
+    tileMap[ty][tx] = { type: 'tower', walkable: false };
+    game.placing = null;
+    updateTowerButtons();
+    updateHUD();
+    return;
   }
 
-  const speedButton = document.getElementById('speedBtn');
-  speedButton.textContent = `⏩ ${game.speed}x`;
-  speedButton.classList.toggle('active', game.speed > 1);
-}
+  game.selectedTower = null;
+  hideTowerWheel();
+});
+
+canvas.addEventListener('contextmenu', (e) => {
+  e.preventDefault();
+  game.placing = null;
+  game.selectedTower = null;
+  hideTowerWheel();
+  updateTowerButtons();
+});
+
+window.addEventListener('keydown', (e) => {
+  const gc = document.getElementById('gameContainer');
+  if (!gc || gc.style.display !== 'flex') return;
+
+  if (e.key === 'Escape') {
+    game.placing = null;
+    game.selectedTower = null;
+    hideTowerWheel();
+    updateTowerButtons();
+  } else if (e.key === ' ') {
+    e.preventDefault();
+    togglePause();
+  } else if (e.key === 'f' || e.key === 'F') {
+    cycleSpeed();
+  } else if (e.key >= '1' && e.key <= '6') {
+    const idx = parseInt(e.key) - 1;
+    const available = REGION_CONTENT[game.currentMap]?.towers || [];
+    if (available[idx]) selectTowerToPlace(available[idx]);
+  }
+});
+
+// ===================== WAVES =====================
 
 function startWave() {
-  if (game.waveInProgress || game.gameOver || game.victory) {
-    return;
-  }
-
-  const difficulty = DIFFICULTY[game.difficulty];
-
-  game.toSpawn = Math.min(8 + Math.floor(game.wave * 0.8), 40);
-  game.spawnTimer = 0;
-  game.spawnInterval = 1 / difficulty.spawnRateMult;
+  if (game.waveInProgress || game.gameOver || game.victory) return;
   game.waveInProgress = true;
+  game.toSpawn = Math.min(3 + game.wave, 20);
+  game.spawnTimer = 0;
+  const interval = Math.max(0.35, 1.1 - game.wave * 0.015) / DIFFICULTY[game.difficulty].spawnRateMult;
+  game.spawnInterval = interval;
+  updateHUD();
 }
 
 function spawnEnemy() {
-  const wave = game.wave;
-  const randomValue = Math.random();
-  let enemyType = 'normal';
+  const w = game.wave;
+  let type = 'normal';
+  const roll = Math.random();
 
-  if (wave >= 20 && randomValue < 0.05) {
-    enemyType = 'boss';
-  } else if (wave >= 12 && randomValue < 0.13) {
-    enemyType = 'flyer';
-  } else if (wave >= 10 && randomValue < 0.22) {
-    enemyType = 'shielded';
-  } else if (wave >= 8 && randomValue < 0.32) {
-    enemyType = 'healer';
-  } else if (
-    wave >= DIFFICULTY[game.difficulty].bombWave &&
-    randomValue < 0.42
-  ) {
-    enemyType = 'bomb';
-  } else if (wave >= 4 && randomValue < 0.58) {
-    enemyType = 'tank';
-  } else if (randomValue < 0.72) {
-    enemyType = 'runner';
-  }
+  if (w >= 5 && roll < 0.12) type = 'runner';
+  else if (w >= 8 && roll < 0.24) type = 'tank';
+  else if (w >= 12 && roll < 0.34) type = 'healer';
+  else if (w >= 15 && roll < 0.44) type = 'flyer';
+  else if (w >= 18 && roll < 0.52) type = 'shielded';
+  else if (w >= 1 && roll < 0.56) type = 'bomb';
+  else if (w % 10 === 0 && roll < 0.6) type = 'boss';
 
-  const pathIndex = Math.random() < 0.5 ? 0 : 1;
-  const enemy = new Enemy(enemyType, pathIndex);
-
-  game.enemies.push(enemy);
+  const pathIdx = Math.random() < 0.5 ? 0 : 1;
+  game.enemies.push(new Enemy(type, pathIdx));
+  game.toSpawn--;
 }
 
-// Menu and map navigation
-function hideElement(elementId) {
-  const element = document.getElementById(elementId);
+// ===================== GAME STATE =====================
 
-  if (element) {
-    element.style.display = 'none';
-  }
+function togglePause() {
+  game.paused = !game.paused;
+  const btn = document.getElementById('pauseBtn');
+  if (btn) btn.textContent = game.paused ? '▶ Resume' : '⏸ Pause';
 }
 
-function showHomeScreen() {
-  const homeScreen = document.getElementById('homeScreen');
-  homeScreen.style.display = 'flex';
-
-  hideElement('settingsScreen');
-  hideElement('difficultyScreen');
-  hideElement('mapSelection');
-  hideElement('gameContainer');
-  hideElement('ui');
+function cycleSpeed() {
+  const speeds = [1, 2, 3];
+  const idx = speeds.indexOf(game.speed);
+  game.speed = speeds[(idx + 1) % speeds.length];
+  const btn = document.getElementById('speedBtn');
+  if (btn) btn.textContent = `⏩ ${game.speed}x`;
 }
 
-function showSettings() {
-  hideElement('homeScreen');
-  hideElement('difficultyScreen');
-  hideElement('mapSelection');
-
-  const settingsScreen = document.getElementById('settingsScreen');
-  settingsScreen.style.display = 'flex';
-}
-
-function showDifficultySelection() {
-  hideElement('homeScreen');
-  hideElement('settingsScreen');
-  hideElement('mapSelection');
-
-  const difficultyScreen = document.getElementById('difficultyScreen');
-  difficultyScreen.style.display = 'flex';
-}
-
-function showMapSelection() {
-  hideElement('difficultyScreen');
-  hideElement('settingsScreen');
-
-  const mapSelection = document.getElementById('mapSelection');
-  mapSelection.style.display = 'flex';
-}
-
-function selectDifficulty(difficulty) {
-  game.difficulty = difficulty;
-
-  document.querySelectorAll('.diff-option, .diff-preset').forEach((option) => {
-    const isActive = option.dataset.diff === difficulty;
-    option.classList.toggle('active', isActive);
-  });
-
-  const difficultyName = difficulty.charAt(0).toUpperCase() + difficulty.slice(1);
-  document.getElementById('currentDiffName').textContent = difficultyName;
-}
-
-function selectMap(mapName) {
-  if (!MAPS[mapName]) {
-    return;
-  }
-
-  game.currentMap = mapName;
-
-  document.querySelectorAll('.map-option').forEach((option) => {
-    const isActive = option.dataset.map === mapName;
-    option.classList.toggle('active', isActive);
-  });
-
-  document.getElementById('currentMapName').textContent = MAPS[mapName].name;
-
-  buildMapPaths();
-  initTileMap();
-  renderRegionalTowerList();
-}
-
-function restartGame() {
-  const difficulty = DIFFICULTY[game.difficulty];
-
-  game.wave = 1;
-  game.money = difficulty.startMoney;
-  game.health = difficulty.health;
-  game.maxHealth = difficulty.health;
-
-  game.enemies = [];
-  game.towers = [];
-  game.projectiles = [];
-  game.particles = [];
-
-  game.placing = null;
-  game.selectedTower = null;
-  game.toSpawn = 0;
-  game.spawnTimer = 0;
-  game.waveInProgress = false;
-
-  game.paused = false;
-  game.gameOver = false;
-  game.victory = false;
-  game.speed = 1;
-
-  game.enemiesDefeated = 0;
-  game.totalMoneyEarned = 0;
-  game.combo = 0;
-  game.comboTimer = 0;
-  game.comboMultiplier = 1;
-
-  initTileMap();
-  renderRegionalTowerList();
-  updateTowerButtons();
-  closeTowerWheel();
-
-  document.getElementById('gameOver').style.display = 'none';
-  document.getElementById('victoryScreen').style.display = 'none';
-  document.getElementById('pauseBtn').textContent = '⏸ Pause';
-  document.getElementById('speedBtn').textContent = '⏩ 1x';
-}
-
-function startGameWithMap() {
-  const activeMapOption = document.querySelector('.map-option.active');
-
-  if (activeMapOption) {
-    game.currentMap = activeMapOption.dataset.map;
-  }
-
-  hideElement('homeScreen');
-  hideElement('mapSelection');
-  hideElement('difficultyScreen');
-  hideElement('settingsScreen');
-
-  const gameContainer = document.getElementById('gameContainer');
-  const ui = document.getElementById('ui');
-
-  gameContainer.style.display = 'flex';
-  ui.style.display = 'block';
-
-  buildMapPaths();
-  restartGame();
-}
-
-function showInstructions() {
-  alert(
-    'Regional Tower Defense\n\n' +
-    '• Regional towers and enemies match each map.\n' +
-    '• Select a tower, then place it on grass.\n' +
-    '• Click placed towers to upgrade or sell on the map.\n' +
-    '• P pauses the game.\n' +
-    '• F changes between 1x, 2x, and 3x speed.\n' +
-    '• Clear all 50 waves to win.'
-  );
-}
-
-// Canvas interactions
-canvas.addEventListener('click', (event) => {
-  const canvasRect = canvas.getBoundingClientRect();
-  const worldX = (event.clientX - canvasRect.left) * canvas.width / canvasRect.width;
-  const worldY = (event.clientY - canvasRect.top) * canvas.height / canvasRect.height;
-
-  if (game.placing) {
-    placeTower(worldX, worldY);
-    return;
-  }
-
-  const clickedTower = game.towers.find((tower) => {
-    return Math.hypot(tower.x - worldX, tower.y - worldY) < 28;
-  });
-
-  game.selectedTower = clickedTower || null;
-  updateTowerActionPanel();
+document.getElementById('startWaveBtn')?.addEventListener('click', startWave);
+document.getElementById('pauseBtn')?.addEventListener('click', togglePause);
+document.getElementById('speedBtn')?.addEventListener('click', cycleSpeed);
+document.getElementById('autoNext')?.addEventListener('change', (e) => {
+  settings.autoNext = e.target.checked;
+  game.autoNext = e.target.checked;
+  saveSettings();
 });
 
-canvas.addEventListener('mousemove', (event) => {
-  const canvasRect = canvas.getBoundingClientRect();
-  const worldX = (event.clientX - canvasRect.left) * canvas.width / canvasRect.width;
-  const worldY = (event.clientY - canvasRect.top) * canvas.height / canvasRect.height;
+// ===================== GAME LOOP =====================
 
-  game.placingPos = { x: worldX, y: worldY };
+let lastTime = performance.now();
 
-  const tileX = Math.floor(worldX / TILE);
-  const tileY = Math.floor(worldY / TILE);
-  const selectedName = game.selectedTower ? game.selectedTower.type : 'none';
-
-  const tileInfo = document.getElementById('tileInfo');
-  tileInfo.textContent = `Tile (${tileX},${tileY}) | Selected: ${selectedName}`;
-});
-
-// Main animation loop
-let modernLastTime = performance.now();
-
-function gameLoop(currentTime) {
-  const elapsedMilliseconds = currentTime - modernLastTime;
-  const elapsedSeconds = Math.min(elapsedMilliseconds / 1000, 0.033);
-  modernLastTime = currentTime;
-
-  const simulationDelta = elapsedSeconds * game.speed;
+function gameLoop(now) {
+  const rawDt = Math.min((now - lastTime) / 1000, 0.05);
+  lastTime = now;
+  const dt = rawDt * game.speed;
 
   if (!game.paused && !game.gameOver && !game.victory) {
-    if (game.toSpawn > 0) {
-      game.spawnTimer -= simulationDelta;
+    update(dt);
+  }
+  render(rawDt);
+  requestAnimationFrame(gameLoop);
+}
 
-      if (game.spawnTimer <= 0) {
-        spawnEnemy();
-        game.toSpawn -= 1;
-        game.spawnTimer = game.spawnInterval;
-      }
+function update(dt) {
+  updateShake(dt);
+
+  if (game.comboTimer > 0) {
+    game.comboTimer -= dt;
+    if (game.comboTimer <= 0) { game.combo = 0; game.comboMultiplier = 1; }
+  }
+
+  if (game.waveInProgress) {
+    game.spawnTimer -= dt;
+    if (game.toSpawn > 0 && game.spawnTimer <= 0) {
+      spawnEnemy();
+      game.spawnTimer = game.spawnInterval;
     }
-
-    game.enemies.forEach((enemy) => {
-      enemy.update(simulationDelta);
-    });
-
-    game.enemies = game.enemies.filter((enemy) => {
-      return !enemy.dead && !enemy.reachedEnd;
-    });
-
-    game.towers.forEach((tower) => {
-      tower.update(simulationDelta);
-    });
-
-    game.projectiles.forEach((projectile) => {
-      projectile.update(simulationDelta);
-    });
-
-    game.projectiles = game.projectiles.filter((projectile) => {
-      return !projectile.dead;
-    });
-
-    updateParticles(simulationDelta);
-    updateDamageNumbers(simulationDelta);
-    updateShake(simulationDelta);
-
-    if (game.comboTimer > 0) {
-      game.comboTimer -= simulationDelta;
-
-      if (game.comboTimer <= 0) {
-        game.combo = 0;
-        game.comboMultiplier = 1;
-      }
-    }
-
-    if (
-      game.waveInProgress &&
-      game.toSpawn === 0 &&
-      game.enemies.length === 0
-    ) {
+    if (game.toSpawn <= 0 && game.enemies.length === 0) {
       game.waveInProgress = false;
-
-      const waveBonus = 30 + game.wave * 5;
-      game.money += waveBonus;
-      game.totalMoneyEarned += waveBonus;
-      game.wave += 1;
-
-      if (game.autoNext && game.wave <= game.totalWaves) {
-        window.setTimeout(startWave, 1200);
+      if (game.wave >= game.totalWaves) {
+        triggerVictory();
+      } else {
+        game.wave++;
+        game.money += 20 + game.wave * 2;
+        game.totalMoneyEarned += 20 + game.wave * 2;
+        if (game.autoNext) startWave();
       }
-    }
-
-    if (game.health <= 0 && !game.gameOver) {
-      game.gameOver = true;
-
-      document.getElementById('finalScore').textContent = `Wave ${game.wave}`;
-      document.getElementById('finalEnemies').textContent = game.enemiesDefeated;
-      document.getElementById('finalMoney').textContent = game.totalMoneyEarned;
-      document.getElementById('gameOver').style.display = 'block';
-    }
-
-    if (game.wave > game.totalWaves && !game.victory) {
-      game.victory = true;
-
-      const victoryScore = game.wave * 100;
-      const enemyScore = game.enemiesDefeated;
-      const moneyScore = game.totalMoneyEarned;
-
-      document.getElementById('finalScoreVictory').textContent =
-        victoryScore + enemyScore + moneyScore;
-      document.getElementById('victoryScreen').style.display = 'block';
+      updateHUD();
     }
   }
 
+  for (const e of game.enemies) e.update(dt);
+  game.enemies = game.enemies.filter(e => !e.dead);
+
+  for (const t of game.towers) t.update(dt);
+  for (const p of game.projectiles) p.update(dt);
+  game.projectiles = game.projectiles.filter(p => !p.dead);
+
+  updateParticles(dt);
+  updateDamageNumbers(dt);
+
+  if (game.health <= 0 && !game.gameOver) triggerGameOver();
+  updateHUD();
+}
+
+function render(rawDt) {
   ctx.save();
-  ctx.translate(game.shakeX, game.shakeY);
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.translate(game.shakeX, game.shakeY);
 
   drawTiles();
   drawMapFeatures();
-  drawAmbient(elapsedSeconds);
+  drawAmbient(rawDt);
 
-  game.towers.forEach((tower) => {
-    tower.draw();
-  });
+  if (game.placing) {
+    const tx = Math.floor(game.placingPos.x / TILE), ty = Math.floor(game.placingPos.y / TILE);
+    const valid = tileMap[ty]?.[tx]?.type === 'grass';
+    ctx.globalAlpha = 0.55;
+    ctx.fillStyle = valid ? '#7ae9d6' : '#ff6b6b';
+    ctx.beginPath();
+    ctx.arc(game.placingPos.x, game.placingPos.y, TOWER_STATS[game.placing][0].range, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = valid ? '#ffffff' : '#ff0000';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(game.placingPos.x, game.placingPos.y, 22, 0, Math.PI * 2);
+    ctx.stroke();
+  }
 
-  game.projectiles.forEach((projectile) => {
-    projectile.draw();
-  });
-
-  game.enemies.forEach((enemy) => {
-    enemy.draw();
-  });
+  for (const t of game.towers) t.draw();
+  for (const e of game.enemies) e.draw();
+  for (const p of game.projectiles) p.draw();
 
   drawParticles();
   drawDamageNumbers();
-
-  if (game.placing) {
-    const position = game.placingPos || { x: 0, y: 0 };
-    const tileX = Math.floor(position.x / TILE);
-    const tileY = Math.floor(position.y / TILE);
-    const tile = tileMap[tileY]?.[tileX];
-    const isValid = tile?.type === 'grass' && tile.walkable;
-
-    ctx.globalAlpha = 0.7;
-    ctx.fillStyle = isValid
-      ? 'rgba(100,255,140,.35)'
-      : 'rgba(255,80,80,.35)';
-
-    ctx.beginPath();
-    ctx.arc(
-      tileX * TILE + TILE / 2,
-      tileY * TILE + TILE / 2,
-      22,
-      0,
-      Math.PI * 2
-    );
-    ctx.fill();
-    ctx.globalAlpha = 1;
-  }
-
   ctx.restore();
-
-  document.getElementById('waveDisp').textContent = game.wave;
-  document.getElementById('enemyDisp').textContent =
-    `${game.enemies.length} +${game.toSpawn}`;
-  document.getElementById('moneyDisp').textContent = `$${game.money}`;
-  document.getElementById('healthDisp').textContent = game.health;
-
-  if (game.selectedTower) {
-    updateTowerActionPanel();
-  }
-
-  window.requestAnimationFrame(gameLoop);
 }
 
-// Keyboard controls
-document.addEventListener('keydown', (event) => {
-  if (event.key === ' ' || event.key.toLowerCase() === 'p') {
-    event.preventDefault();
-    togglePause();
-  }
+// ===================== END STATES =====================
 
-  if (event.key.toLowerCase() === 'f') {
-    toggleSpeed();
-  }
+function triggerGameOver() {
+  game.gameOver = true;
+  document.getElementById('finalScore').textContent = 'Wave: ' + game.wave;
+  document.getElementById('finalEnemies').textContent = game.enemiesDefeated;
+  document.getElementById('finalMoney').textContent = game.totalMoneyEarned;
+  document.getElementById('gameOver').style.display = 'block';
+}
 
-  if (event.key === 'Escape') {
-    game.placing = null;
-    closeTowerWheel();
-    updateTowerButtons();
-  }
+function triggerVictory() {
+  game.victory = true;
+  document.getElementById('finalScoreVictory').textContent =
+    game.totalMoneyEarned + (game.health * 100);
+  document.getElementById('victoryScreen').style.display = 'block';
+}
 
-  const towerShortcuts = {
-    '1': 'basic',
-    '2': 'sniper',
-    '3': 'frost',
-    '4': 'bomb',
-    '5': 'flame',
-    '6': 'tesla'
-  };
+document.getElementById('gameover-back')?.addEventListener('click', backToMenu);
+document.getElementById('victory-back')?.addEventListener('click', backToMenu);
+document.getElementById('quit-btn')?.addEventListener('click', backToMenu);
 
-  const towerType = towerShortcuts[event.key];
+function backToMenu() {
+  document.getElementById('gameContainer').style.display = 'none';
+  document.getElementById('ui').style.display = 'none';
+  document.getElementById('homeScreen').style.display = 'flex';
+  document.getElementById('gameOver').style.display = 'none';
+  document.getElementById('victoryScreen').style.display = 'none';
+  hideTowerWheel();
+}
 
-  if (towerType) {
-    selectTower(towerType);
-  }
+// ===================== SCREEN NAVIGATION =====================
+
+function showScreen(id) {
+  ['homeScreen', 'settingsScreen', 'difficultyScreen', 'mapSelection'].forEach(s => {
+    const el = document.getElementById(s);
+    if (el) el.style.display = 'none';
+  });
+  const target = document.getElementById(id);
+  if (target) target.style.display = 'flex';
+}
+
+document.getElementById('play-btn')?.addEventListener('click', () => showScreen('difficultyScreen'));
+document.getElementById('settings-btn')?.addEventListener('click', () => showScreen('settingsScreen'));
+document.getElementById('info-btn')?.addEventListener('click', () => {
+  alert('Tower Defense\n\nPlace towers on grass tiles along the two paths. Defend your base across 50 waves.\n\nKeys: 1-6 towers · Space pause · F speed · ESC cancel');
 });
 
-// HTML button wiring
-document.getElementById('play-btn')?.addEventListener('click', showDifficultySelection);
-document.getElementById('settings-btn')?.addEventListener('click', showSettings);
-document.getElementById('info-btn')?.addEventListener('click', showInstructions);
-document.getElementById('settings-back')?.addEventListener('click', showHomeScreen);
-document.getElementById('difficulty-next')?.addEventListener('click', showMapSelection);
-document.getElementById('difficulty-back')?.addEventListener('click', showHomeScreen);
-document.getElementById('map-back')?.addEventListener('click', showDifficultySelection);
-document.getElementById('start-map-btn')?.addEventListener('click', startGameWithMap);
-document.getElementById('startWaveBtn')?.addEventListener('click', startWave);
-document.getElementById('pauseBtn')?.addEventListener('click', togglePause);
-document.getElementById('speedBtn')?.addEventListener('click', toggleSpeed);
-document.getElementById('wheelUpgradeBtn')?.addEventListener('click', upgradeSelectedTower);
-document.getElementById('wheelSellBtn')?.addEventListener('click', sellSelectedTower);
-document.getElementById('wheelCloseBtn')?.addEventListener('click', closeTowerWheel);
+document.getElementById('settings-back')?.addEventListener('click', () => showScreen('homeScreen'));
+document.getElementById('difficulty-back')?.addEventListener('click', () => showScreen('homeScreen'));
+document.getElementById('map-back')?.addEventListener('click', () => showScreen('difficultyScreen'));
+document.getElementById('difficulty-next')?.addEventListener('click', () => showScreen('mapSelection'));
 
-document.querySelectorAll('.diff-option, .diff-preset').forEach((option) => {
-  option.addEventListener('click', () => {
-    selectDifficulty(option.dataset.diff);
+document.querySelectorAll('.diff-option').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('.diff-option').forEach(o => o.classList.remove('active'));
+    el.classList.add('active');
+    game.difficulty = el.dataset.diff;
   });
 });
 
-document.querySelectorAll('.map-option').forEach((option) => {
-  option.addEventListener('click', () => {
-    selectMap(option.dataset.map);
+document.querySelectorAll('.map-option').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('.map-option').forEach(o => o.classList.remove('active'));
+    el.classList.add('active');
+    game.currentMap = el.dataset.map;
   });
 });
 
-document.querySelectorAll('#quit-btn, #gameover-back, #victory-back').forEach((button) => {
-  button?.addEventListener('click', showHomeScreen);
+document.querySelectorAll('.diff-preset').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('.diff-preset').forEach(o => o.classList.remove('active'));
+    el.classList.add('active');
+    game.difficulty = el.dataset.diff;
+    saveSettings();
+  });
 });
 
-// Settings wiring
-document.getElementById('glowToggle')?.addEventListener('change', (event) => {
-  settings.glow = event.target.checked;
-  applySettings();
+document.getElementById('glowToggle')?.addEventListener('change', (e) => {
+  settings.glow = e.target.checked; applySettings(); saveSettings();
+});
+document.getElementById('particleToggle')?.addEventListener('change', (e) => {
+  settings.particles = e.target.checked; applySettings(); saveSettings();
+});
+document.getElementById('damageToggle')?.addEventListener('change', (e) => {
+  settings.damageNumbers = e.target.checked; saveSettings();
+});
+document.getElementById('shakeToggle')?.addEventListener('change', (e) => {
+  settings.screenShake = e.target.checked; saveSettings();
+});
+document.getElementById('settingAutoNext')?.addEventListener('change', (e) => {
+  settings.autoNext = e.target.checked;
+  game.autoNext = e.target.checked;
   saveSettings();
 });
 
-document.getElementById('particleToggle')?.addEventListener('change', (event) => {
-  settings.particles = event.target.checked;
-  applySettings();
-  saveSettings();
-});
+// ===================== START GAME =====================
 
-document.getElementById('settingAutoNext')?.addEventListener('change', (event) => {
-  settings.autoNext = event.target.checked;
-  game.autoNext = event.target.checked;
-  saveSettings();
-});
+document.getElementById('start-map-btn')?.addEventListener('click', startGame);
 
-document.getElementById('damageToggle')?.addEventListener('change', (event) => {
-  settings.damageNumbers = event.target.checked;
-  saveSettings();
-});
+function startGame() {
+  const diff = DIFFICULTY[game.difficulty];
+  Object.assign(game, {
+    wave: 1, money: diff.startMoney, health: diff.health, maxHealth: diff.health,
+    enemies: [], towers: [], projectiles: [], particles: [],
+    placing: null, selectedTower: null, toSpawn: 0, spawnTimer: 0,
+    waveInProgress: false, paused: false, gameOver: false, victory: false,
+    enemiesDefeated: 0, totalMoneyEarned: 0, speed: 1, shake: 0, shakeX: 0, shakeY: 0,
+    combo: 0, comboTimer: 0, comboMultiplier: 1
+  });
 
-document.getElementById('shakeToggle')?.addEventListener('change', (event) => {
-  settings.screenShake = event.target.checked;
-  saveSettings();
-});
+  initTileMap();
+  buildTowerList();
+  hideTowerWheel();
 
-document.getElementById('autoNext')?.addEventListener('change', (event) => {
-  settings.autoNext = event.target.checked;
-  game.autoNext = event.target.checked;
-  saveSettings();
-});
+  document.getElementById('homeScreen').style.display = 'none';
+  document.getElementById('settingsScreen').style.display = 'none';
+  document.getElementById('difficultyScreen').style.display = 'none';
+  document.getElementById('mapSelection').style.display = 'none';
+  document.getElementById('gameContainer').style.display = 'flex';
+  document.getElementById('ui').style.display = 'block';
+  document.getElementById('gameOver').style.display = 'none';
+  document.getElementById('victoryScreen').style.display = 'none';
 
-function syncSettingsInterface() {
-  document.getElementById('glowToggle').checked = settings.glow;
-  document.getElementById('particleToggle').checked = settings.particles;
-  document.getElementById('settingAutoNext').checked = settings.autoNext;
-  document.getElementById('damageToggle').checked = settings.damageNumbers;
-  document.getElementById('shakeToggle').checked = settings.screenShake;
+  const pauseBtn = document.getElementById('pauseBtn');
+  if (pauseBtn) pauseBtn.textContent = '⏸ Pause';
+  const speedBtn = document.getElementById('speedBtn');
+  if (speedBtn) speedBtn.textContent = '⏩ 1x';
+
+  updateHUD();
+  lastTime = performance.now();
 }
 
-// Initialize the game
-buildMapPaths();
+// ===================== BOOT =====================
+
 loadSettings();
-selectDifficulty('normal');
-selectMap('forest');
-syncSettingsInterface();
-window.requestAnimationFrame(gameLoop);
+const _glowToggle = document.getElementById('glowToggle');
+const _particleToggle = document.getElementById('particleToggle');
+const _damageToggle = document.getElementById('damageToggle');
+const _shakeToggle = document.getElementById('shakeToggle');
+if (_glowToggle) _glowToggle.checked = settings.glow;
+if (_particleToggle) _particleToggle.checked = settings.particles;
+if (_damageToggle) _damageToggle.checked = settings.damageNumbers;
+if (_shakeToggle) _shakeToggle.checked = settings.screenShake;
+
+requestAnimationFrame(gameLoop);

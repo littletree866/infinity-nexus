@@ -1,159 +1,159 @@
 ﻿const DEX_NUMBERS = {
-    Bulbasaur: 1, Ivysaur: 2, Venusaur: 3, Charmander: 4, Charmeleon: 5, Charizard: 6,
-    Squirtle: 7, Wartortle: 8, Blastoise: 9, Caterpie: 10, Metapod: 11, Butterfree: 12,
-    Weedle: 13, Kakuna: 14, Beedrill: 15, Pidgey: 16, Pidgeotto: 17, Pidgeot: 18,
-    Rattata: 19, Raticate: 20, Spearow: 21, Fearow: 22, Ekans: 23, Arbok: 24,
-    Pikachu: 25, Raichu: 26, Sandshrew: 27, Sandslash: 28, "Nidoran♀": 29, Nidorina: 30,
-    Nidoqueen: 31, "Nidoran♂": 32, Nidorino: 33, Nidoking: 34, Clefairy: 35, Clefable: 36,
-    Vulpix: 37, Ninetales: 38, Jigglypuff: 39, Wigglytuff: 40, Zubat: 41, Golbat: 42,
-    Oddish: 43, Gloom: 44, Vileplume: 45, Paras: 46, Parasect: 47, Venonat: 48,
-    Venomoth: 49, Diglett: 50, Dugtrio: 51, Meowth: 52, Persian: 53, Psyduck: 54,
-    Golduck: 55, Mankey: 56, Primeape: 57, Growlithe: 58, Arcanine: 59, Poliwag: 60,
-    Poliwhirl: 61, Poliwrath: 62, Abra: 63, Kadabra: 64, Alakazam: 65, Machop: 66,
-    Machoke: 67, Machamp: 68, Bellsprout: 69, Weepinbell: 70, Victreebel: 71, Tentacool: 72,
-    Tentacruel: 73, Geodude: 74, Graveler: 75, Golem: 76, Ponyta: 77, Rapidash: 78,
-    Slowpoke: 79, Slowbro: 80, Magnemite: 81, Magneton: 82, "Farfetch'd": 83, Doduo: 84,
-    Dodrio: 85, Seel: 86, Dewgong: 87, Grimer: 88, Muk: 89, Shellder: 90,
-    Cloyster: 91, Gastly: 92, Haunter: 93, Gengar: 94, Onix: 95, Drowzee: 96,
-    Hypno: 97, Krabby: 98, Kingler: 99, Voltorb: 100, Electrode: 101, Exeggcute: 102,
-    Exeggutor: 103, Cubone: 104, Marowak: 105, Hitmonlee: 106, Hitmonchan: 107, Lickitung: 108,
-    Koffing: 109, Weezing: 110, Rhyhorn: 111, Rhydon: 112, Chansey: 113, Tangela: 114,
-    Kangaskhan: 115, Horsea: 116, Seadra: 117, Goldeen: 118, Seaking: 119, Staryu: 120,
-    Starmie: 121, "Mr. Mime": 122, Scyther: 123, Jynx: 124, Electabuzz: 125, Magmar: 126,
-    Pinsir: 127, Tauros: 128, Magikarp: 129, Gyarados: 130, Lapras: 131, Ditto: 132,
-    Eevee: 133, Vaporeon: 134, Jolteon: 135, Flareon: 136, Porygon: 137, Omanyte: 138,
-    Omastar: 139, Kabuto: 140, Kabutops: 141, Aerodactyl: 142, Snorlax: 143, Articuno: 144,
-    Zapdos: 145, Moltres: 146, Dratini: 147, Dragonair: 148, Dragonite: 149, Mewtwo: 150,
-    Mew: 151, Chikorita: 152, Bayleef: 153, Meganium: 154, Cyndaquil: 155, Quilava: 156,
-    Typhlosion: 157, Totodile: 158, Croconaw: 159, Feraligatr: 160, Sentret: 161, Furret: 162,
-    Hoothoot: 163, Noctowl: 164, Ledyba: 165, Ledian: 166, Spinarak: 167, Ariados: 168,
-    Crobat: 169, Chinchou: 170, Lanturn: 171, Pichu: 172, Cleffa: 173, Igglybuff: 174,
-    Togepi: 175, Togetic: 176, Natu: 177, Xatu: 178, Mareep: 179, Flaaffy: 180,
-    Ampharos: 181, Bellossom: 182, Marill: 183, Azumarill: 184, Sudowoodo: 185, Politoed: 186,
-    Hoppip: 187, Skiploom: 188, Jumpluff: 189, Aipom: 190, Sunkern: 191, Sunflora: 192,
-    Yanma: 193, Wooper: 194, Quagsire: 195, Espeon: 196, Umbreon: 197, Murkrow: 198,
-    Slowking: 199, Misdreavus: 200, Unown: 201, Wobbuffet: 202, Girafarig: 203, Pineco: 204,
-    Forretress: 205, Dunsparce: 206, Gligar: 207, Steelix: 208, Snubbull: 209, Granbull: 210,
-    Qwilfish: 211, Scizor: 212, Shuckle: 213, Heracross: 214, Sneasel: 215, Teddiursa: 216,
-    Ursaring: 217, Slugma: 218, Magcargo: 219, Swinub: 220, Piloswine: 221, Corsola: 222,
-    Remoraid: 223, Octillery: 224, Delibird: 225, Mantine: 226, Skarmory: 227, Houndour: 228,
-    Houndoom: 229, Kingdra: 230, Phanpy: 231, Donphan: 232, Porygon2: 233, Stantler: 234,
-    Smeargle: 235, Tyrogue: 236, Hitmontop: 237, Smoochum: 238, Elekid: 239, Magby: 240,
-    Miltank: 241, Blissey: 242, Raikou: 243, Entei: 244, Suicune: 245, Larvitar: 246,
-    Pupitar: 247, Tyranitar: 248, Lugia: 249, "Ho-Oh": 250, Celebi: 251, Treecko: 252,
-    Grovyle: 253, Sceptile: 254, Torchic: 255, Combusken: 256, Blaziken: 257, Mudkip: 258,
-    Marshtomp: 259, Swampert: 260, Poochyena: 261, Mightyena: 262, Zigzagoon: 263, Linoone: 264,
-    Wurmple: 265, Silcoon: 266, Beautifly: 267, Cascoon: 268, Dustox: 269, Lotad: 270,
-    Lombre: 271, Ludicolo: 272, Seedot: 273, Nuzleaf: 274, Shiftry: 275, Taillow: 276,
-    Swellow: 277, Wingull: 278, Pelipper: 279, Ralts: 280, Kirlia: 281, Gardevoir: 282,
-    Surskit: 283, Masquerain: 284, Shroomish: 285, Breloom: 286, Slakoth: 287, Vigoroth: 288,
-    Slaking: 289, Nincada: 290, Ninjask: 291, Shedinja: 292, Whismur: 293, Loudred: 294,
-    Exploud: 295, Makuhita: 296, Hariyama: 297, Azurill: 298, Nosepass: 299, Skitty: 300,
-    Delcatty: 301, Sableye: 302, Mawile: 303, Aron: 304, Lairon: 305, Aggron: 306,
-    Meditite: 307, Medicham: 308, Electrike: 309, Manectric: 310, Plusle: 311, Minun: 312,
-    Volbeat: 313, Illumise: 314, Roselia: 315, Gulpin: 316, Swalot: 317, Carvanha: 318,
-    Sharpedo: 319, Wailmer: 320, Wailord: 321, Numel: 322, Camerupt: 323, Torkoal: 324,
-    Spoink: 325, Grumpig: 326, Spinda: 327, Trapinch: 328, Vibrava: 329, Flygon: 330,
-    Cacnea: 331, Cacturne: 332, Swablu: 333, Altaria: 334, Zangoose: 335, Seviper: 336,
-    Lunatone: 337, Solrock: 338, Barboach: 339, Whiscash: 340, Corphish: 341, Crawdaunt: 342,
-    Baltoy: 343, Claydol: 344, Lileep: 345, Cradily: 346, Anorith: 347, Armaldo: 348,
-    Feebas: 349, Milotic: 350, Castform: 351, Kecleon: 352, Shuppet: 353, Banette: 354,
-    Duskull: 355, Dusclops: 356, Tropius: 357, Chimecho: 358, Absol: 359, Wynaut: 360,
-    Snorunt: 361, Glalie: 362, Spheal: 363, Sealeo: 364, Walrein: 365, Clamperl: 366,
-    Huntail: 367, Gorebyss: 368, Relicanth: 369, Luvdisc: 370, Bagon: 371, Shelgon: 372,
-    Salamence: 373, Beldum: 374, Metang: 375, Metagross: 376, Regirock: 377, Regice: 378,
-    Registeel: 379, Latias: 380, Latios: 381, Kyogre: 382, Groudon: 383, Rayquaza: 384,
-    Jirachi: 385, Deoxys: 386, Turtwig: 387, Grotle: 388, Torterra: 389, Chimchar: 390,
-    Monferno: 391, Infernape: 392, Piplup: 393, Prinplup: 394, Empoleon: 395, Starly: 396,
-    Staravia: 397, Staraptor: 398, Bidoof: 399, Bibarel: 400, Kricketot: 401, Kricketune: 402,
-    Shinx: 403, Luxio: 404, Luxray: 405, Budew: 406, Roserade: 407, Cranidos: 408,
-    Rampardos: 409, Shieldon: 410, Bastiodon: 411, Burmy: 412, Wormadam: 413, Mothim: 414,
-    Combee: 415, Vespiquen: 416, Pachirisu: 417, Buizel: 418, Floatzel: 419, Cherubi: 420,
-    Cherrim: 421, Shellos: 422, Gastrodon: 423, Ambipom: 424, Drifloon: 425, Drifblim: 426,
-    Buneary: 427, Lopunny: 428, Mismagius: 429, Honchkrow: 430, Glameow: 431, Purugly: 432,
-    Chingling: 433, Stunky: 434, Skuntank: 435, Bronzor: 436, Bronzong: 437, Bonsly: 438,
-    "Mime Jr.": 439, Happiny: 440, Chatot: 441, Spiritomb: 442, Gible: 443, Gabite: 444,
-    Garchomp: 445, Munchlax: 446, Riolu: 447, Lucario: 448, Hippopotas: 449, Hippowdon: 450,
-    Skorupi: 451, Drapion: 452, Croagunk: 453, Toxicroak: 454, Carnivine: 455, Finneon: 456,
-    Lumineon: 457, Mantyke: 458, Snover: 459, Abomasnow: 460, Weavile: 461, Magnezone: 462,
-    Lickilicky: 463, Rhyperior: 464, Tangrowth: 465, Electivire: 466, Magmortar: 467,
-    Togekiss: 468, Yanmega: 469, Leafeon: 470, Glaceon: 471, Gliscor: 472, Mamoswine: 473,
-    "Porygon-Z": 474, Gallade: 475, Probopass: 476, Dusknoir: 477, Froslass: 478, Rotom: 479,
-    Uxie: 480, Mesprit: 481, Azelf: 482, Dialga: 483, Palkia: 484, Heatran: 485,
-    Regigigas: 486, Giratina: 487, Cresselia: 488, Phione: 489, Manaphy: 490, Darkrai: 491,
-    Shaymin: 492, Arceus: 493, Victini: 494, Snivy: 495, Servine: 496, Serperior: 497,
-    Tepig: 498, Pignite: 499, Emboar: 500, Oshawott: 501, Dewott: 502, Samurott: 503,
-    Patrat: 504, Watchog: 505, Lillipup: 506, Herdier: 507, Stoutland: 508, Purrloin: 509,
-    Liepard: 510, Pansage: 511, Simisage: 512, Pansear: 513, Simisear: 514, Panpour: 515,
-    Simipour: 516, Munna: 517, Musharna: 518, Pidove: 519, Tranquill: 520, Unfezant: 521,
-    Blitzle: 522, Zebstrika: 523, Roggenrola: 524, Boldore: 525, Gigalith: 526, Woobat: 527,
-    Swoobat: 528, Drilbur: 529, Excadrill: 530, Audino: 531, Timburr: 532, Gurdurr: 533,
-    Conkeldurr: 534, Tympole: 535, Palpitoad: 536, Seismitoad: 537, Throh: 538, Sawk: 539,
-    Sewaddle: 540, Swadloon: 541, Leavanny: 542, Venipede: 543, Whirlipede: 544,
-    Scolipede: 545, Cottonee: 546, Whimsicott: 547, Petilil: 548, Lilligant: 549,
-    Basculin: 550, Sandile: 551, Krokorok: 552, Krookodile: 553, Darumaka: 554,
-    Darmanitan: 555, Maractus: 556, Dwebble: 557, Crustle: 558, Scraggy: 559, Scrafty: 560,
-    Sigilyph: 561, Yamask: 562, Cofagrigus: 563, Tirtouga: 564, Carracosta: 565, Archen: 566,
-    Archeops: 567, Trubbish: 568, Garbodor: 569, Zorua: 570, Zoroark: 571, Minccino: 572,
-    Cinccino: 573, Gothita: 574, Gothorita: 575, Gothitelle: 576, Solosis: 577, Duosion: 578,
-    Reuniclus: 579, Ducklett: 580, Swanna: 581, Vanillite: 582, Vanillish: 583,
-    Vanilluxe: 584, Deerling: 585, Sawsbuck: 586, Emolga: 587, Karrablast: 588,
-    Escavalier: 589, Foongus: 590, Amoonguss: 591, Frillish: 592, Jellicent: 593,
-    Alomomola: 594, Joltik: 595, Galvantula: 596, Ferroseed: 597, Ferrothorn: 598,
-    Klink: 599, Klang: 600, Klinklang: 601, Tynamo: 602, Eelektrik: 603, Eelektross: 604,
-    Elgyem: 605, Beheeyem: 606, Litwick: 607, Lampent: 608, Chandelure: 609, Axew: 610,
-    Fraxure: 611, Haxorus: 612, Cubchoo: 613, Beartic: 614, Cryogonal: 615, Shelmet: 616,
-    Accelgor: 617, Stunfisk: 618, Mienfoo: 619, Mienshao: 620, Druddigon: 621, Golett: 622,
-    Golurk: 623, Pawniard: 624, Bisharp: 625, Bouffalant: 626, Rufflet: 627, Braviary: 628,
-    Vullaby: 629, Mandibuzz: 630, Heatmor: 631, Durant: 632, Deino: 633, Zweilous: 634,
-    Hydreigon: 635, Larvesta: 636, Volcarona: 637, Cobalion: 638, Terrakion: 639,
-    Virizion: 640, Tornadus: 641, Thundurus: 642, Reshiram: 643, Zekrom: 644, Landorus: 645,
-    Kyurem: 646, Keldeo: 647, Meloetta: 648, Genesect: 649, Chespin: 650, Quilladin: 651,
-    Chesnaught: 652, Fennekin: 653, Braixen: 654, Delphox: 655, Froakie: 656, Frogadier: 657,
-    Greninja: 658, Bunnelby: 659, Diggersby: 660, Fletchling: 661, Fletchindr: 662,
-    Talonflame: 663, Scatterbug: 664, Spewpa: 665, Vivillon: 666, Litleo: 667, Pyroar: 668,
-    "Flabébé": 669, Floette: 670, Florges: 671, Skiddo: 672, Gogoat: 673, Pancham: 674,
-    Pangoro: 675, Furfrou: 676, Espurr: 677, Meowstic: 678, Honedge: 679, Doublade: 680,
-    Aegislash: 681, Spritzee: 682, Aromatisse: 683, Swirlix: 684, Slurpuff: 685, Inkay: 686,
-    Malamar: 687, Binacle: 688, Barbaracle: 689, Skrelp: 690, Dragalge: 691, Clauncher: 692,
-    Clawitzer: 693, Helioptile: 694, Heliolisk: 695, Tyrunt: 696, Tyrantrum: 697, Amaura: 698,
-    Aurorus: 699, Sylveon: 700, Hawlucha: 701, Dedenne: 702, Carbink: 703, Goomy: 704,
-    Sliggoo: 705, Goodra: 706, Klefki: 707, Phantump: 708, Trevenant: 709, Pumpkaboo: 710,
-    Gourgeist: 711, Bergmite: 712, Avalugg: 713, Noibat: 714, Noivern: 715, Xerneas: 716,
-    Yveltal: 717, Zygarde: 718, Diancie: 719, Hoopa: 720, Volcanion: 721, Rowlet: 722,
-    Dartrix: 723, Decidueye: 724, Litten: 725, Torracat: 726, Incineroar: 727, Popplio: 728,
-    Brionne: 729, Primarina: 730, Pikipek: 731, Trumbeak: 732, Toucannon: 733, Yungoos: 734,
-    Gumshoos: 735, Grubbin: 736, Charjabug: 737, Vikavolt: 738, Crabrawler: 739,
-    Crabminble: 740, Oricorio: 741, Cutiefly: 742, Ribombee: 743, Rockruff: 744,
-    Lycanroc: 745, Wishiwashi: 746, Mareanie: 747, Toxapex: 748, Mudbray: 749, Mudsdale: 750,
-    Dewpider: 751, Araquanid: 752, Fomantis: 753, Lurantis: 754, Morelull: 755,
-    Shiinotic: 756, Salandit: 757, Salazzle: 758, Stufful: 759, Bewear: 760,
-    Bounsweet: 761, Steenee: 762, Tsareena: 763, Comfey: 764, Oranguru: 765,
-    Passimian: 766, Wimpod: 767, Golisopod: 768, Sandygast: 769, Palossand: 770,
-    Pyukumuku: 771, "Type: Null": 772, Silvally: 773, Minior: 774, Komala: 775,
-    Turtonator: 776, Togedemaru: 777, Mimikyu: 778, Bruxish: 779, Drampa: 780,
-    Dhelmise: 781, "Jangmo-o": 782, "Hakamo-o": 783, "Kommo-o": 784, "Tapu Koko": 785,
-    "Tapu Lele": 786, "Tapu Bulu": 787, "Tapu Fini": 788, Cosmog: 789, Cosmoem: 790,
-    Solgaleo: 791, Lunala: 792, Nihilego: 793, Buzzwole: 794, Pheromosa: 795,
-    Xurkitree: 796, Celesteela: 797, Kartana: 798, Guzzlord: 799, Necrozma: 800,
-    Magearna: 801, Marshadow: 802, Poipole: 803, Naganadel: 804, Stakataka: 805,
-    Blacphalon: 806, Zeraora: 807, Meltan: 808, Melmetal: 809, Grookey: 810, Thwackey: 811,
-    Rillaboom: 812, Scorbunny: 813, Raboot: 814, Cinderace: 815, Sobble: 816, Drizzile: 817,
-    Inteleon: 818, Skwovet: 819, Greedent: 820, Rookidee: 821, Corvsquire: 822,
-    Corvknight: 823, Blipbug: 824, Dottler: 825, Orbeetle: 826, Nickit: 827, Thievul: 828,
-    Gossifleur: 829, Eldegoss: 830, Wooloo: 831, Dubwool: 832, Chewtle: 833, Drednaw: 834,
-    Yamper: 835, Boltund: 836, Rolycoly: 837, Carkol: 838, Coalossal: 839, Applin: 840,
-    Flapple: 841, Appletun: 842, Silicobra: 843, Sandaconda: 844, Cramorant: 845,
-    Arrokuda: 846, Baraskewda: 847, Toxel: 848, Toxtricity: 849, Sizzlipede: 850,
-    Centskorch: 851, Clobbopus: 852, Grapploct: 853, Sinistea: 854, Poltegeist: 855,
-    Hatenna: 856, Hattrem: 857, Hatterene: 858, Impidimp: 859, Morgrem: 860, Grimmsnarl: 861,
-    Obstagoon: 862, Perrserker: 863, Cursola: 864, "Sirfetch'd": 865, "Mr. Rime": 866,
-    Runerigus: 867, Milcery: 868, Alcremie: 869, Falinks: 870, Pincurchin: 871, Snom: 872,
-    Frosmoth: 873, Stonjorner: 874, Eiscue: 875, Indeedee: 876, Morpeko: 877, Cufant: 878,
-    Copperajah: 879, Dracozolt: 880, Arctozolt: 881, Dracovish: 882, Arctovish: 883,
-    Duraludon: 884, Dreepy: 885, Drakloak: 886, Dragapult: 887, Zacian: 888, Zamazenta: 889,
-    Eternatus: 890, Kubfu: 891, Urshifu: 892, Zarude: 893, Regieleki: 894, Regidrago: 895,
-    Glastrier: 896, Spectrier: 897, Calyrex: 898
+Bulbasaur: 1, Ivysaur: 2, Venusaur: 3, Charmander: 4, Charmeleon: 5, Charizard: 6,
+Squirtle: 7, Wartortle: 8, Blastoise: 9, Caterpie: 10, Metapod: 11, Butterfree: 12,
+Weedle: 13, Kakuna: 14, Beedrill: 15, Pidgey: 16, Pidgeotto: 17, Pidgeot: 18,
+Rattata: 19, Raticate: 20, Spearow: 21, Fearow: 22, Ekans: 23, Arbok: 24,
+Pikachu: 25, Raichu: 26, Sandshrew: 27, Sandslash: 28, "Nidoran♀": 29, Nidorina: 30,
+Nidoqueen: 31, "Nidoran♂": 32, Nidorino: 33, Nidoking: 34, Clefairy: 35, Clefable: 36,
+Vulpix: 37, Ninetales: 38, Jigglypuff: 39, Wigglytuff: 40, Zubat: 41, Golbat: 42,
+Oddish: 43, Gloom: 44, Vileplume: 45, Paras: 46, Parasect: 47, Venonat: 48,
+Venomoth: 49, Diglett: 50, Dugtrio: 51, Meowth: 52, Persian: 53, Psyduck: 54,
+Golduck: 55, Mankey: 56, Primeape: 57, Growlithe: 58, Arcanine: 59, Poliwag: 60,
+Poliwhirl: 61, Poliwrath: 62, Abra: 63, Kadabra: 64, Alakazam: 65, Machop: 66,
+Machoke: 67, Machamp: 68, Bellsprout: 69, Weepinbell: 70, Victreebel: 71, Tentacool: 72,
+Tentacruel: 73, Geodude: 74, Graveler: 75, Golem: 76, Ponyta: 77, Rapidash: 78,
+Slowpoke: 79, Slowbro: 80, Magnemite: 81, Magneton: 82, "Farfetch'd": 83, Doduo: 84,
+Dodrio: 85, Seel: 86, Dewgong: 87, Grimer: 88, Muk: 89, Shellder: 90,
+Cloyster: 91, Gastly: 92, Haunter: 93, Gengar: 94, Onix: 95, Drowzee: 96,
+Hypno: 97, Krabby: 98, Kingler: 99, Voltorb: 100, Electrode: 101, Exeggcute: 102,
+Exeggutor: 103, Cubone: 104, Marowak: 105, Hitmonlee: 106, Hitmonchan: 107, Lickitung: 108,
+Koffing: 109, Weezing: 110, Rhyhorn: 111, Rhydon: 112, Chansey: 113, Tangela: 114,
+Kangaskhan: 115, Horsea: 116, Seadra: 117, Goldeen: 118, Seaking: 119, Staryu: 120,
+Starmie: 121, "Mr. Mime": 122, Scyther: 123, Jynx: 124, Electabuzz: 125, Magmar: 126,
+Pinsir: 127, Tauros: 128, Magikarp: 129, Gyarados: 130, Lapras: 131, Ditto: 132,
+Eevee: 133, Vaporeon: 134, Jolteon: 135, Flareon: 136, Porygon: 137, Omanyte: 138,
+Omastar: 139, Kabuto: 140, Kabutops: 141, Aerodactyl: 142, Snorlax: 143, Articuno: 144,
+Zapdos: 145, Moltres: 146, Dratini: 147, Dragonair: 148, Dragonite: 149, Mewtwo: 150,
+Mew: 151, Chikorita: 152, Bayleef: 153, Meganium: 154, Cyndaquil: 155, Quilava: 156,
+Typhlosion: 157, Totodile: 158, Croconaw: 159, Feraligatr: 160, Sentret: 161, Furret: 162,
+Hoothoot: 163, Noctowl: 164, Ledyba: 165, Ledian: 166, Spinarak: 167, Ariados: 168,
+Crobat: 169, Chinchou: 170, Lanturn: 171, Pichu: 172, Cleffa: 173, Igglybuff: 174,
+Togepi: 175, Togetic: 176, Natu: 177, Xatu: 178, Mareep: 179, Flaaffy: 180,
+Ampharos: 181, Bellossom: 182, Marill: 183, Azumarill: 184, Sudowoodo: 185, Politoed: 186,
+Hoppip: 187, Skiploom: 188, Jumpluff: 189, Aipom: 190, Sunkern: 191, Sunflora: 192,
+Yanma: 193, Wooper: 194, Quagsire: 195, Espeon: 196, Umbreon: 197, Murkrow: 198,
+Slowking: 199, Misdreavus: 200, Unown: 201, Wobbuffet: 202, Girafarig: 203, Pineco: 204,
+Forretress: 205, Dunsparce: 206, Gligar: 207, Steelix: 208, Snubbull: 209, Granbull: 210,
+Qwilfish: 211, Scizor: 212, Shuckle: 213, Heracross: 214, Sneasel: 215, Teddiursa: 216,
+Ursaring: 217, Slugma: 218, Magcargo: 219, Swinub: 220, Piloswine: 221, Corsola: 222,
+Remoraid: 223, Octillery: 224, Delibird: 225, Mantine: 226, Skarmory: 227, Houndour: 228,
+Houndoom: 229, Kingdra: 230, Phanpy: 231, Donphan: 232, Porygon2: 233, Stantler: 234,
+Smeargle: 235, Tyrogue: 236, Hitmontop: 237, Smoochum: 238, Elekid: 239, Magby: 240,
+Miltank: 241, Blissey: 242, Raikou: 243, Entei: 244, Suicune: 245, Larvitar: 246,
+Pupitar: 247, Tyranitar: 248, Lugia: 249, "Ho-Oh": 250, Celebi: 251, Treecko: 252,
+Grovyle: 253, Sceptile: 254, Torchic: 255, Combusken: 256, Blaziken: 257, Mudkip: 258,
+Marshtomp: 259, Swampert: 260, Poochyena: 261, Mightyena: 262, Zigzagoon: 263, Linoone: 264,
+Wurmple: 265, Silcoon: 266, Beautifly: 267, Cascoon: 268, Dustox: 269, Lotad: 270,
+Lombre: 271, Ludicolo: 272, Seedot: 273, Nuzleaf: 274, Shiftry: 275, Taillow: 276,
+Swellow: 277, Wingull: 278, Pelipper: 279, Ralts: 280, Kirlia: 281, Gardevoir: 282,
+Surskit: 283, Masquerain: 284, Shroomish: 285, Breloom: 286, Slakoth: 287, Vigoroth: 288,
+Slaking: 289, Nincada: 290, Ninjask: 291, Shedinja: 292, Whismur: 293, Loudred: 294,
+Exploud: 295, Makuhita: 296, Hariyama: 297, Azurill: 298, Nosepass: 299, Skitty: 300,
+Delcatty: 301, Sableye: 302, Mawile: 303, Aron: 304, Lairon: 305, Aggron: 306,
+Meditite: 307, Medicham: 308, Electrike: 309, Manectric: 310, Plusle: 311, Minun: 312,
+Volbeat: 313, Illumise: 314, Roselia: 315, Gulpin: 316, Swalot: 317, Carvanha: 318,
+Sharpedo: 319, Wailmer: 320, Wailord: 321, Numel: 322, Camerupt: 323, Torkoal: 324,
+Spoink: 325, Grumpig: 326, Spinda: 327, Trapinch: 328, Vibrava: 329, Flygon: 330,
+Cacnea: 331, Cacturne: 332, Swablu: 333, Altaria: 334, Zangoose: 335, Seviper: 336,
+Lunatone: 337, Solrock: 338, Barboach: 339, Whiscash: 340, Corphish: 341, Crawdaunt: 342,
+Baltoy: 343, Claydol: 344, Lileep: 345, Cradily: 346, Anorith: 347, Armaldo: 348,
+Feebas: 349, Milotic: 350, Castform: 351, Kecleon: 352, Shuppet: 353, Banette: 354,
+Duskull: 355, Dusclops: 356, Tropius: 357, Chimecho: 358, Absol: 359, Wynaut: 360,
+Snorunt: 361, Glalie: 362, Spheal: 363, Sealeo: 364, Walrein: 365, Clamperl: 366,
+Huntail: 367, Gorebyss: 368, Relicanth: 369, Luvdisc: 370, Bagon: 371, Shelgon: 372,
+Salamence: 373, Beldum: 374, Metang: 375, Metagross: 376, Regirock: 377, Regice: 378,
+Registeel: 379, Latias: 380, Latios: 381, Kyogre: 382, Groudon: 383, Rayquaza: 384,
+Jirachi: 385, Deoxys: 386, Turtwig: 387, Grotle: 388, Torterra: 389, Chimchar: 390,
+Monferno: 391, Infernape: 392, Piplup: 393, Prinplup: 394, Empoleon: 395, Starly: 396,
+Staravia: 397, Staraptor: 398, Bidoof: 399, Bibarel: 400, Kricketot: 401, Kricketune: 402,
+Shinx: 403, Luxio: 404, Luxray: 405, Budew: 406, Roserade: 407, Cranidos: 408,
+Rampardos: 409, Shieldon: 410, Bastiodon: 411, Burmy: 412, Wormadam: 413, Mothim: 414,
+Combee: 415, Vespiquen: 416, Pachirisu: 417, Buizel: 418, Floatzel: 419, Cherubi: 420,
+Cherrim: 421, Shellos: 422, Gastrodon: 423, Ambipom: 424, Drifloon: 425, Drifblim: 426,
+Buneary: 427, Lopunny: 428, Mismagius: 429, Honchkrow: 430, Glameow: 431, Purugly: 432,
+Chingling: 433, Stunky: 434, Skuntank: 435, Bronzor: 436, Bronzong: 437, Bonsly: 438,
+"Mime Jr.": 439, Happiny: 440, Chatot: 441, Spiritomb: 442, Gible: 443, Gabite: 444,
+Garchomp: 445, Munchlax: 446, Riolu: 447, Lucario: 448, Hippopotas: 449, Hippowdon: 450,
+Skorupi: 451, Drapion: 452, Croagunk: 453, Toxicroak: 454, Carnivine: 455, Finneon: 456,
+Lumineon: 457, Mantyke: 458, Snover: 459, Abomasnow: 460, Weavile: 461, Magnezone: 462,
+Lickilicky: 463, Rhyperior: 464, Tangrowth: 465, Electivire: 466, Magmortar: 467,
+Togekiss: 468, Yanmega: 469, Leafeon: 470, Glaceon: 471, Gliscor: 472, Mamoswine: 473,
+"Porygon-Z": 474, Gallade: 475, Probopass: 476, Dusknoir: 477, Froslass: 478, Rotom: 479,
+Uxie: 480, Mesprit: 481, Azelf: 482, Dialga: 483, Palkia: 484, Heatran: 485,
+Regigigas: 486, Giratina: 487, Cresselia: 488, Phione: 489, Manaphy: 490, Darkrai: 491,
+Shaymin: 492, Arceus: 493, Victini: 494, Snivy: 495, Servine: 496, Serperior: 497,
+Tepig: 498, Pignite: 499, Emboar: 500, Oshawott: 501, Dewott: 502, Samurott: 503,
+Patrat: 504, Watchog: 505, Lillipup: 506, Herdier: 507, Stoutland: 508, Purrloin: 509,
+Liepard: 510, Pansage: 511, Simisage: 512, Pansear: 513, Simisear: 514, Panpour: 515,
+Simipour: 516, Munna: 517, Musharna: 518, Pidove: 519, Tranquill: 520, Unfezant: 521,
+Blitzle: 522, Zebstrika: 523, Roggenrola: 524, Boldore: 525, Gigalith: 526, Woobat: 527,
+Swoobat: 528, Drilbur: 529, Excadrill: 530, Audino: 531, Timburr: 532, Gurdurr: 533,
+Conkeldurr: 534, Tympole: 535, Palpitoad: 536, Seismitoad: 537, Throh: 538, Sawk: 539,
+Sewaddle: 540, Swadloon: 541, Leavanny: 542, Venipede: 543, Whirlipede: 544,
+Scolipede: 545, Cottonee: 546, Whimsicott: 547, Petilil: 548, Lilligant: 549,
+Basculin: 550, Sandile: 551, Krokorok: 552, Krookodile: 553, Darumaka: 554,
+Darmanitan: 555, Maractus: 556, Dwebble: 557, Crustle: 558, Scraggy: 559, Scrafty: 560,
+Sigilyph: 561, Yamask: 562, Cofagrigus: 563, Tirtouga: 564, Carracosta: 565, Archen: 566,
+Archeops: 567, Trubbish: 568, Garbodor: 569, Zorua: 570, Zoroark: 571, Minccino: 572,
+Cinccino: 573, Gothita: 574, Gothorita: 575, Gothitelle: 576, Solosis: 577, Duosion: 578,
+Reuniclus: 579, Ducklett: 580, Swanna: 581, Vanillite: 582, Vanillish: 583,
+Vanilluxe: 584, Deerling: 585, Sawsbuck: 586, Emolga: 587, Karrablast: 588,
+Escavalier: 589, Foongus: 590, Amoonguss: 591, Frillish: 592, Jellicent: 593,
+Alomomola: 594, Joltik: 595, Galvantula: 596, Ferroseed: 597, Ferrothorn: 598,
+Klink: 599, Klang: 600, Klinklang: 601, Tynamo: 602, Eelektrik: 603, Eelektross: 604,
+Elgyem: 605, Beheeyem: 606, Litwick: 607, Lampent: 608, Chandelure: 609, Axew: 610,
+Fraxure: 611, Haxorus: 612, Cubchoo: 613, Beartic: 614, Cryogonal: 615, Shelmet: 616,
+Accelgor: 617, Stunfisk: 618, Mienfoo: 619, Mienshao: 620, Druddigon: 621, Golett: 622,
+Golurk: 623, Pawniard: 624, Bisharp: 625, Bouffalant: 626, Rufflet: 627, Braviary: 628,
+Vullaby: 629, Mandibuzz: 630, Heatmor: 631, Durant: 632, Deino: 633, Zweilous: 634,
+Hydreigon: 635, Larvesta: 636, Volcarona: 637, Cobalion: 638, Terrakion: 639,
+Virizion: 640, Tornadus: 641, Thundurus: 642, Reshiram: 643, Zekrom: 644, Landorus: 645,
+Kyurem: 646, Keldeo: 647, Meloetta: 648, Genesect: 649, Chespin: 650, Quilladin: 651,
+Chesnaught: 652, Fennekin: 653, Braixen: 654, Delphox: 655, Froakie: 656, Frogadier: 657,
+Greninja: 658, Bunnelby: 659, Diggersby: 660, Fletchling: 661, Fletchindr: 662,
+Talonflame: 663, Scatterbug: 664, Spewpa: 665, Vivillon: 666, Litleo: 667, Pyroar: 668,
+"Flabébé": 669, Floette: 670, Florges: 671, Skiddo: 672, Gogoat: 673, Pancham: 674,
+Pangoro: 675, Furfrou: 676, Espurr: 677, Meowstic: 678, Honedge: 679, Doublade: 680,
+Aegislash: 681, Spritzee: 682, Aromatisse: 683, Swirlix: 684, Slurpuff: 685, Inkay: 686,
+Malamar: 687, Binacle: 688, Barbaracle: 689, Skrelp: 690, Dragalge: 691, Clauncher: 692,
+Clawitzer: 693, Helioptile: 694, Heliolisk: 695, Tyrunt: 696, Tyrantrum: 697, Amaura: 698,
+Aurorus: 699, Sylveon: 700, Hawlucha: 701, Dedenne: 702, Carbink: 703, Goomy: 704,
+Sliggoo: 705, Goodra: 706, Klefki: 707, Phantump: 708, Trevenant: 709, Pumpkaboo: 710,
+Gourgeist: 711, Bergmite: 712, Avalugg: 713, Noibat: 714, Noivern: 715, Xerneas: 716,
+Yveltal: 717, Zygarde: 718, Diancie: 719, Hoopa: 720, Volcanion: 721, Rowlet: 722,
+Dartrix: 723, Decidueye: 724, Litten: 725, Torracat: 726, Incineroar: 727, Popplio: 728,
+Brionne: 729, Primarina: 730, Pikipek: 731, Trumbeak: 732, Toucannon: 733, Yungoos: 734,
+Gumshoos: 735, Grubbin: 736, Charjabug: 737, Vikavolt: 738, Crabrawler: 739,
+Crabminble: 740, Oricorio: 741, Cutiefly: 742, Ribombee: 743, Rockruff: 744,
+Lycanroc: 745, Wishiwashi: 746, Mareanie: 747, Toxapex: 748, Mudbray: 749, Mudsdale: 750,
+Dewpider: 751, Araquanid: 752, Fomantis: 753, Lurantis: 754, Morelull: 755,
+Shiinotic: 756, Salandit: 757, Salazzle: 758, Stufful: 759, Bewear: 760,
+Bounsweet: 761, Steenee: 762, Tsareena: 763, Comfey: 764, Oranguru: 765,
+Passimian: 766, Wimpod: 767, Golisopod: 768, Sandygast: 769, Palossand: 770,
+Pyukumuku: 771, "Type: Null": 772, Silvally: 773, Minior: 774, Komala: 775,
+Turtonator: 776, Togedemaru: 777, Mimikyu: 778, Bruxish: 779, Drampa: 780,
+Dhelmise: 781, "Jangmo-o": 782, "Hakamo-o": 783, "Kommo-o": 784, "Tapu Koko": 785,
+"Tapu Lele": 786, "Tapu Bulu": 787, "Tapu Fini": 788, Cosmog: 789, Cosmoem: 790,
+Solgaleo: 791, Lunala: 792, Nihilego: 793, Buzzwole: 794, Pheromosa: 795,
+Xurkitree: 796, Celesteela: 797, Kartana: 798, Guzzlord: 799, Necrozma: 800,
+Magearna: 801, Marshadow: 802, Poipole: 803, Naganadel: 804, Stakataka: 805,
+Blacphalon: 806, Zeraora: 807, Meltan: 808, Melmetal: 809, Grookey: 810, Thwackey: 811,
+Rillaboom: 812, Scorbunny: 813, Raboot: 814, Cinderace: 815, Sobble: 816, Drizzile: 817,
+Inteleon: 818, Skwovet: 819, Greedent: 820, Rookidee: 821, Corvsquire: 822,
+Corvknight: 823, Blipbug: 824, Dottler: 825, Orbeetle: 826, Nickit: 827, Thievul: 828,
+Gossifleur: 829, Eldegoss: 830, Wooloo: 831, Dubwool: 832, Chewtle: 833, Drednaw: 834,
+Yamper: 835, Boltund: 836, Rolycoly: 837, Carkol: 838, Coalossal: 839, Applin: 840,
+Flapple: 841, Appletun: 842, Silicobra: 843, Sandaconda: 844, Cramorant: 845,
+Arrokuda: 846, Baraskewda: 847, Toxel: 848, Toxtricity: 849, Sizzlipede: 850,
+Centskorch: 851, Clobbopus: 852, Grapploct: 853, Sinistea: 854, Poltegeist: 855,
+Hatenna: 856, Hattrem: 857, Hatterene: 858, Impidimp: 859, Morgrem: 860, Grimmsnarl: 861,
+Obstagoon: 862, Perrserker: 863, Cursola: 864, "Sirfetch'd": 865, "Mr. Rime": 866,
+Runerigus: 867, Milcery: 868, Alcremie: 869, Falinks: 870, Pincurchin: 871, Snom: 872,
+Frosmoth: 873, Stonjorner: 874, Eiscue: 875, Indeedee: 876, Morpeko: 877, Cufant: 878,
+Copperajah: 879, Dracozolt: 880, Arctozolt: 881, Dracovish: 882, Arctovish: 883,
+Duraludon: 884, Dreepy: 885, Drakloak: 886, Dragapult: 887, Zacian: 888, Zamazenta: 889,
+Eternatus: 890, Kubfu: 891, Urshifu: 892, Zarude: 893, Regieleki: 894, Regidrago: 895,
+Glastrier: 896, Spectrier: 897, Calyrex: 898
 };
 
 const EVOLUTION_LINES = [
@@ -183,7 +183,7 @@ const EVOLUTION_LINES = [
     [246, 247, 248], [249], [250], [251], [252, 253, 254], [255, 256, 257],
     [258, 259, 260], [261, 262], [263, 264], [265, 266, 267], [265, 268, 269],
     [270, 271, 272], [273, 274, 275], [276, 277], [278, 279], [280, 281, 282, 475],
-    [283, 284], [285, 286], [287, 288, 289], [290, 291, 292], [293, 294, 295],
+    [283, 284], [285, 286], [287, 288, 289], [290, 291], [293, 294, 295],
     [296, 297], [299], [300, 301], [302], [303], [304, 305, 306],
     [307, 308], [309, 310], [311], [312], [313], [314], [315, 406, 407],
     [316, 317], [318, 319], [320, 321], [322, 323], [324], [325, 326],
@@ -255,6 +255,13 @@ for (const [name, dex] of Object.entries(DEX_NUMBERS)) {
 }
 
 const EVO_BRANCHES = {
+    60: { dex: 60, children: [{
+        dex: 61,
+        children: [
+            { dex: 62 },
+            { dex: 186 }
+        ]
+    }]},
     133: { dex: 133, children: [134, 135, 136, 196, 197, 470, 471, 700].map(d => ({ dex: d })) },
     265: { dex: 265, children: [
         { dex: 266, children: [{ dex: 267 }] },
@@ -265,11 +272,8 @@ const EVO_BRANCHES = {
         { dex: 44, children: [{ dex: 45 }] },
         { dex: 44, children: [{ dex: 182 }] }
     ]},
-    60:  { dex: 60,  children: [
-        { dex: 61, children: [{ dex: 62 }] },
-        { dex: 61, children: [{ dex: 186 }] }
-    ]},
     79:  { dex: 79,  children: [ { dex: 80 }, { dex: 199 } ] },
+    290: { dex: 290, children: [ { dex: 291 }, { dex: 292 } ] },
     412: { dex: 412, children: [
         { dex: 413 },
         { dex: 414 }
@@ -343,7 +347,7 @@ const ALLOWED_FORMS = {
     "Gallade": ["gallade-mega"],
     "Audino": ["audino-mega"],
     "Diancie": ["diancie-mega"],
-
+    
     // Legendaries / Special
     "Zacian": ["zacian-crowned"],
     "Zamazenta": ["zamazenta-crowned"],
@@ -383,10 +387,12 @@ const ALLOWED_FORMS = {
     "Zigzagoon": ["zigzagoon-galar"],
     "Linoone": ["linoone-galar"],
     "Darumaka": ["darumaka-galar"],
+    "Darmanitan": ["darmanitan-galar-standard", "darmanitan-galar-zen"],
     "Yamask": ["yamask-galar"],
     "Stunfisk": ["stunfisk-galar"],
 
     // Alternate Forms
+    "Hoopa": ["hoopa-unbound"],
     "Lycanroc": ["lycanroc-midnight", "lycanroc-dusk"],
     "Oricorio": ["oricorio-pom-pom", "oricorio-pau", "oricorio-sensu"],
     "Wishiwashi": ["wishiwashi-school"],
@@ -397,17 +403,9 @@ const ALLOWED_FORMS = {
     "Morpeko": ["morpeko-hangry"],
     "Urshifu": ["urshifu-rapid-strike"],
     "Calyrex": ["calyrex-ice", "calyrex-shadow"],
-    "Darmanitan": ["darmanitan-standard", "darmanitan-zen", "darmanitan-galar-standard", "darmanitan-galar-zen"],
-    "Landorus": ["landorus-therian"],
-    "Thundurus": ["thundurus-therian"],
-    "Tornadus": ["tornadus-therian"],
-
-    // Custom Megas
-    "Cinderace": ["cinderace-gmax"],
-    "Inteleon": ["inteleon-gmax"],
-    "Rillaboom": ["rillaboom-gmax"],
-    "Corviknight": ["corviknight-gmax"]
+    "Darmanitan": ["darmanitan-standard", "darmanitan-zen"]
 };
+
 
 function isValidForm(baseName, varietyName) {
     if (!varietyName) return false;
@@ -423,33 +421,46 @@ function getFormLabel(baseName, varietyName) {
     if (lower.includes("-mega")) return "Mega";
     if (lower.includes("-primal")) return "Primal";
     if (lower.includes("-crowned")) return "Crowned";
-    if (lower.includes("-gmax")) return "Mega";
+
+    // Specific forms FIRST (before generic substring checks)
+    if (lower.includes("hoopa-unbound")) return "Unbound";
 
     if (lower.includes("lycanroc-midnight")) return "Midnight";
     if (lower.includes("lycanroc-dusk")) return "Dusk";
+
     if (lower.includes("oricorio-pom-pom")) return "Pom-Pom";
     if (lower.includes("oricorio-pau")) return "Pa'u";
     if (lower.includes("oricorio-sensu")) return "Sensu";
+
     if (lower.includes("wishiwashi-school")) return "School";
-    if (lower.includes("mimikyu-disguised")) return "";
+
+    if (lower.includes("mimikyu-busted")) return "Busted";
+
     if (lower.includes("toxtricity-low-key")) return "Low Key";
+
     if (lower.includes("eiscue-noice")) return "Noice Face";
+
     if (lower.includes("indeedee-female")) return "Female";
+
     if (lower.includes("morpeko-hangry")) return "Hangry";
+
     if (lower.includes("urshifu-rapid-strike")) return "Rapid Strike";
+
     if (lower.includes("calyrex-ice")) return "Ice Rider";
     if (lower.includes("calyrex-shadow")) return "Shadow Rider";
+
     if (lower.includes("darmanitan-galar-standard")) return "Galarian Standard";
     if (lower.includes("darmanitan-galar-zen")) return "Galarian Zen";
     if (lower.includes("darmanitan-zen")) return "Zen";
+
+    // Generic Necrozma checks (after specific ones)
     if (lower.includes("necrozma-dusk")) return "Dusk Mane";
     if (lower.includes("necrozma-dawn")) return "Dawn Wings";
     if (lower.includes("necrozma-ultra")) return "Ultra";
-    if (lower.includes("landorus-therian")) return "Therian";
-    if (lower.includes("thundurus-therian")) return "Therian";
-    if (lower.includes("tornadus-therian")) return "Therian";
-    if (lower.includes("-alola")) return "Alolan";
-    if (lower.includes("-galar")) return "Galarian";
+
+    // Regional forms
+    if (lower.includes("-alola")) return "Alola";
+    if (lower.includes("-galar")) return "Galar";
 
     return varietyLabel(varietyName, baseName);
 }
@@ -640,27 +651,27 @@ async function loadMegaItems() {
         const res = await fetch("pokedexItems.txt");
         if (!res.ok) return;
         const text = await res.text();
-
+        
         const lines = text.split(/\r?\n/);
         for (const rawLine of lines) {
             const line = rawLine.trim();
             if (!line || line.startsWith("@!")) continue;
-
+            
             const match = line.match(/^\+?"(.+?)"/);
             if (!match) continue;
-
+            
             const itemName = match[1];
             if (MEGA_ITEMS.has(itemName)) {
                 let base = itemName.replace(/(ite|iteX|iteY|nite|ite)$/i, "");
                 base = base.replace(/^Charzard/i, "Charizard")
-                           .replace(/^Blastoise$/i, "Blastoise")
-                           .replace(/^Kangaskan$/i, "Kangaskhan")
-                           .replace(/^Aerodactl$/i, "Aerodactyl")
-                           .replace(/^Houndoomn$/i, "Houndoom")
-                           .replace(/^Sandacod/i, "Sandaconda")
-                           .replace(/^Butterfre/i, "Butterfree")
-                           .replace(/^Copperjai/i, "Copperajah")
-                           .replace(/^Garbador/i, "Garbodor");
+                            .replace(/^Blastoise$/i, "Blastoise")
+                            .replace(/^Kangaskan$/i, "Kangaskhan")
+                            .replace(/^Aerodactl$/i, "Aerodactyl")
+                            .replace(/^Houndoomn$/i, "Houndoom")
+                            .replace(/^Sandacod/i, "Sandaconda")
+                            .replace(/^Butterfre/i, "Butterfree")
+                            .replace(/^Copperjai/i, "Copperajah")
+                            .replace(/^Garbador/i, "Garbodor");
                 MEGA_POKEMON.add(base);
             }
         }
@@ -671,7 +682,7 @@ async function loadMegaItems() {
 
 function pickVarietyForForm(varieties, formKey) {
     if (!varieties.length) return null;
-
+    
     const baseName = formKey.split("~")[0];
     const n = formNumFromKey(formKey);
 
@@ -684,7 +695,7 @@ function pickVarietyForForm(varieties, formKey) {
 
     const idx = n - 2;
     if (idx >= 0 && idx < allowedVarieties.length) return allowedVarieties[idx];
-
+    
     return allowedVarieties[0];
 }
 
@@ -694,9 +705,9 @@ function varietyLabel(varietyName, baseName) {
     let rest = varietyName;
     if (rest.startsWith(slugBase + "-")) rest = rest.slice(slugBase.length + 1);
     else if (rest.startsWith(slugBase)) rest = rest.slice(slugBase.length);
-
-    if (!rest) return "";
-
+    
+    if (!rest) return ""; 
+    
     return rest
         .split("-")
         .map(w => w.charAt(0).toUpperCase() + w.slice(1))
@@ -706,16 +717,16 @@ function varietyLabel(varietyName, baseName) {
 async function resolveFormSprite(baseName, formKey, types) {
     const varieties = await fetchVarieties(baseName);
     const picked = pickVarietyForForm(varieties, formKey);
-
+    
     if (!picked) {
         return {
             image: null,
             spriteId: null,
-            label: "",
+            label: "", 
             varietyName: null
         };
     }
-
+    
     const label = getFormLabel(baseName, picked.name);
 
     return {
@@ -927,6 +938,8 @@ async function resolveQueuedForms() {
             return;
         }
 
+        // Only dedupe if they share the same exact sprite ID.
+        // Regional forms have unique IDs, so this won't clash with base forms.
         if (resolved.spriteId != null && seenSpriteIds.has(resolved.spriteId)) {
             toRemove.add(entry.uid);
             return;
@@ -940,13 +953,13 @@ async function resolveQueuedForms() {
         entry.spriteId = resolved.spriteId != null ? resolved.spriteId : entry.spriteId;
         entry.formLabel = resolved.label;
         entry.varietyName = resolved.varietyName;
-
+        
         if (resolved.label) {
             entry.displayName = `${entry.name} (${resolved.label})`;
         } else {
             entry.displayName = entry.name;
         }
-
+        
         entry.formResolved = true;
     }));
 
@@ -1016,7 +1029,9 @@ function getStatColor(value) {
 function getPokemonByUid(uid) { return pokemon.find(x => x.uid === uid); }
 
 function evoNodeName(dex) {
-    return NAME_BY_DEX[dex] || `#${dex}`;
+    if (NAME_BY_DEX[dex]) return NAME_BY_DEX[dex];
+    const match = pokemon.find(p => p.spriteId === dex || p.baseDex === dex);
+    return match ? (match.displayName || match.name) : `#${dex}`;
 }
 
 function evoNodeHTML(dex, currentSpriteId, extraClass = "") {
@@ -1031,24 +1046,93 @@ function evoNodeHTML(dex, currentSpriteId, extraClass = "") {
 }
 
 function renderEvoBranch(node, currentSpriteId) {
-    const selfHTML = evoNodeHTML(node.dex, currentSpriteId);
+    const seen = new Set();
+    const renderNode = (n) => {
+        if (!n || seen.has(n.dex)) return "";
+        seen.add(n.dex);
+        const selfHTML = evoNodeHTML(n.dex, currentSpriteId);
+        if (!n.children || !n.children.length) return selfHTML;
 
-    if (!node.children || !node.children.length) {
-        return `<div class="evo-branch-item">${selfHTML}</div>`;
-    }
+        const childCols = n.children
+            .map(child => {
+                const childMarkup = renderNode(child);
+                if (!childMarkup) return "";
 
-    const childCols = node.children
-        .map(child => renderEvoBranch(child, currentSpriteId))
-        .join("");
+                const nested = child.children && child.children.length
+                    ? `<div class="evo-branch-column">${child.children
+                        .map(gc => {
+                            const gcMarkup = renderNode(gc);
+                            return gcMarkup ? `<div class="evo-branch-item">${gcMarkup}</div>` : "";
+                        })
+                        .join("")}</div>`
+                    : "";
 
-    return `<div class="evo-branch-subroot">
-        ${selfHTML}
-        <div class="evo-arrow evo-arrow-down">↓</div>
-        <div class="evo-branch-column">${childCols}</div>
-    </div>`;
+                return `<div class="evo-branch-child">
+                    <div class="evo-branch-item">${childMarkup}</div>
+                    ${nested ? `<div class="evo-branch-line"></div>${nested}` : ""}
+                </div>`;
+            })
+            .join("");
+
+        return `<div class="evo-branch-root">
+            ${selfHTML}
+            <div class="evo-arrow evo-arrow-down">↓</div>
+            <div class="evo-branch-column">${childCols}</div>
+        </div>`;
+    };
+
+    return renderNode(node);
 }
 
-function buildEvolutionLineHTML(baseDex, currentSpriteId = baseDex) {
+const FORM_EVOLUTION_OVERRIDES = {
+    "meowth-galar": ["Perrserker"]
+};
+
+function getFormEvolutionLine(baseName, varietyName, currentSpriteId) {
+    if (!baseName || !varietyName) return null;
+
+    const key = varietyName.toLowerCase();
+    const targetNames = FORM_EVOLUTION_OVERRIDES[key] || null;
+    if (targetNames && targetNames.length) {
+        const current = pokemon.find(p => p.name === baseName && p.varietyName && p.varietyName.toLowerCase() === key);
+        const line = [];
+        if (current && current.spriteId != null) line.push(current.spriteId);
+        for (const targetName of targetNames) {
+            const target = pokemon.find(p => p.name === targetName);
+            if (target && target.spriteId != null) line.push(target.spriteId);
+        }
+        if (line.length >= 2) return line;
+    }
+
+    const lower = key.toLowerCase();
+    const isMegaVariant = /(mega|primal|ultra|crowned|dawn|dusk|unbound|gmax)/.test(lower);
+    const baseDex = DEX_NUMBERS[baseName];
+
+    if (isMegaVariant && baseDex && currentSpriteId && currentSpriteId !== baseDex) {
+        return [baseDex, currentSpriteId];
+    }
+
+    const suffix = key.includes("-") ? key.split("-").pop() : null;
+    if (!suffix) return null;
+
+    const baseLine = EVOLUTIONS[baseDex] || [];
+    if (!baseLine.length) return null;
+
+    const mapped = baseLine.map(dex => {
+        const speciesName = NAME_BY_DEX[dex];
+        if (!speciesName) return dex;
+        const match = pokemon.find(p =>
+            p.name === speciesName &&
+            p.varietyName &&
+            p.varietyName.toLowerCase().endsWith(`-${suffix}`)
+        );
+        return match ? (match.spriteId ?? dex) : dex;
+    });
+
+    return mapped.length >= 2 ? mapped : null;
+}
+
+function buildEvolutionLineHTML(baseDex, currentSpriteId = baseDex, formKey = null, varietyName = null) {
     const contains = (node, dex) => node.dex === dex || (node.children || []).some(c => contains(c, dex));
 
     for (const baseKey of Object.keys(EVO_BRANCHES)) {
@@ -1058,7 +1142,14 @@ function buildEvolutionLineHTML(baseDex, currentSpriteId = baseDex) {
         }
     }
 
-    const line = EVOLUTIONS[baseDex];
+    let line = null;
+    const baseName = NAME_BY_DEX[baseDex] || null;
+    if (baseName && varietyName) {
+        line = getFormEvolutionLine(baseName, varietyName, currentSpriteId);
+    }
+    if (!line) {
+        line = EVOLUTIONS[baseDex] || [];
+    }
     if (!line || line.length < 2) return "";
 
     const items = line.map(dex => evoNodeHTML(dex, currentSpriteId))
@@ -1074,9 +1165,40 @@ function renderPokemon() {
     renderTimer = setTimeout(renderPokemonNow, 60);
 }
 
+function getPokemonEvolutionStage(p) {
+    const line = getPokemonEvolutionLine(p) || [];
+    if (!line.length || line.length < 2) return "none";
+
+    const index = line.indexOf(p.spriteId);
+    if (index === -1) return "none";
+
+    const hasPredecessor = index > 0;
+    const hasSuccessor = index < line.length - 1;
+    if (!hasPredecessor && !hasSuccessor) return "none";
+    if (!hasPredecessor) return "first";
+    if (!hasSuccessor) return "final";
+    return "middle";
+}
+
+function getPokemonEvolutionLine(p) {
+    const byBase = EVOLUTIONS[p.baseDex] || [];
+    if (byBase.length >= 2 && byBase.includes(p.spriteId)) return byBase;
+
+    const bySprite = EVOLUTIONS[p.spriteId] || [];
+    if (bySprite.length >= 2) return bySprite;
+
+    const formLine = p.varietyName ? getFormEvolutionLine(p.name, p.varietyName, p.spriteId) : null;
+    if (formLine && formLine.length >= 2) return formLine;
+
+    return byBase.length >= 2 ? byBase : [];
+}
+
 function renderPokemonNow() {
     const search = document.getElementById("search").value.toLowerCase();
+    const stage = document.getElementById("stage-filter").value;
     const sort = document.getElementById("sort").value;
+    const direction = sort.endsWith("-desc") ? -1 : 1;
+    const sortKey = sort.split("-")[0];
 
     let filtered = pokemon.filter(p => {
         const matchesSearch =
@@ -1085,12 +1207,20 @@ function renderPokemonNow() {
             String(p.id).includes(search);
         const matchesType =
             selectedType === "All" || p.types.includes(selectedType);
-        return matchesSearch && matchesType;
+        const matchesStage =
+            stage === "all" || getPokemonEvolutionStage(p) === stage;
+        return matchesSearch && matchesType && matchesStage;
     });
 
-    if (sort === "name") filtered.sort((a, b) => a.displayName.localeCompare(b.displayName));
-    if (sort === "number") filtered.sort((a, b) => a.id - b.id || (a.isForm ? 1 : 0) - (b.isForm ? 1 : 0));
-    if (sort === "bst") filtered.sort((a, b) => getBST(b) - getBST(a));
+    if (sortKey === "name") {
+        filtered.sort((a, b) => direction * a.displayName.localeCompare(b.displayName));
+    }
+    if (sortKey === "number") {
+        filtered.sort((a, b) => direction * (a.id - b.id || (a.isForm ? 1 : 0) - (b.isForm ? 1 : 0)));
+    }
+    if (sortKey === "bst") {
+        filtered.sort((a, b) => direction * (getBST(a) - getBST(b)));
+    }
 
     const grid = document.getElementById("pokemon-grid");
     document.getElementById("results").textContent = `Showing ${filtered.length} Pokémon`;
@@ -1100,7 +1230,7 @@ function renderPokemonNow() {
     for (const p of filtered) {
         const types = p.types.map(t => `<span class="type ${t}">${t}</span>`).join("");
         parts.push(`<div class="pokemon-card${p.isForm ? " is-form" : ""}" data-uid="${p.uid}">
-            <div class="pokemon-number">#${String(p.id).padStart(4, "0")}</div>
+            <div class="pokemon-number">#${String(p.id).padStart(3, "0")}</div>
             <img class="pokemon-image"
                 src="${p.image}" alt="${p.displayName}"
                 loading="lazy" decoding="async"
@@ -1147,6 +1277,7 @@ document.getElementById("filters").addEventListener("click", e => {
 });
 
 document.getElementById("search").addEventListener("input", renderPokemon);
+document.getElementById("stage-filter").addEventListener("change", renderPokemon);
 document.getElementById("sort").addEventListener("change", renderPokemon);
 
 document.getElementById("detail").addEventListener("click", e => {
@@ -1223,7 +1354,7 @@ function showDetail(uid) {
             </div>`;
     }
 
-    const evoHTML = buildEvolutionLineHTML(p.baseDex, p.spriteId);
+    const evoHTML = buildEvolutionLineHTML(p.baseDex, p.spriteId, p.formKey, p.varietyName);
 
     content.innerHTML = `
         <div class="detail-main">
@@ -1233,9 +1364,10 @@ function showDetail(uid) {
                 <div class="detail-actions">
                     <button class="cmp-btn primary" id="detail-compare-btn">⇄ Compare this Pokémon</button>
                 </div>
+
             </div>
             <div class="detail-info">
-                <h2>#${String(p.id).padStart(4, "0")} ${p.displayName}</h2>
+                <h2>#${String(p.id).padStart(3, "0")} ${p.displayName}</h2>
                 <div class="types">${types}</div>
 
                 <h3 class="section-title">Base Stats</h3>
@@ -1347,15 +1479,15 @@ function buildCompareColumn(p, other) {
     const bstOwn = getBST(p), bstOther = getBST(other);
     const bstClass = bstOwn > bstOther ? "cmp-winner" : bstOwn < bstOther ? "cmp-loser" : "";
     const bstSuffix = bstOwn > bstOther ? " ▲" : bstOwn < bstOther ? " ▼" : "";
-
-    const evoHTML = buildEvolutionLineHTML(p.baseDex, p.spriteId);
+    
+    const evoHTML = buildEvolutionLineHTML(p.baseDex, p.spriteId, p.formKey, p.varietyName);
 
     return `
         <div class="compare-col" data-compare-uid="${p.uid}">
             <div class="cmp-head">
                 <img src="${p.image}" alt="${p.displayName}"
                     data-name="${p.name}" data-types="${p.types.join("|")}" class="cmp-sprite">
-                <h2>#${String(p.id).padStart(4, "0")} ${p.displayName}</h2>
+                <h2>#${String(p.id).padStart(3, "0")} ${p.displayName}</h2>
                 <div class="types">${types}</div>
             </div>
 
@@ -1365,8 +1497,8 @@ function buildCompareColumn(p, other) {
 
             <h3 class="section-title">Pokémon Information</h3>
             <div class="info-grid">
-                <div class="info-box"><small>Height</small><strong class="cmp-height">Loading…</strong></div>
-                <div class="info-box"><small>Weight</small><strong class="cmp-weight">Loading…</strong></div>
+                <div class="info-box"><small>Height</small><strong class="cmp-height" data-uid="${p.uid}">Loading…</strong></div>
+                <div class="info-box"><small>Weight</small><strong class="cmp-weight" data-uid="${p.uid}">Loading…</strong></div>
             </div>
 
             <h3 class="section-title">Abilities</h3>
@@ -1394,24 +1526,9 @@ function bindCompareImageFallbacks(scope) {
     });
 }
 
-function fillCompareExtras(scope, p, extras) {
-    const col = [...scope.querySelectorAll(".compare-col")]
-        .find(c => c.dataset.compareUid === p.uid);
-    if (!col) return;
-
-    const hEl = col.querySelector(".cmp-height");
-    const wEl = col.querySelector(".cmp-weight");
-    if (hEl) hEl.textContent = extras.height;
-    if (wEl) wEl.textContent = extras.weight;
-}
-
-function loadCompareExtras(scope, a, b) {
-    [a, b].forEach(p => {
-        fetchPokemonExtras(p.spriteId).then(extras => {
-            if (!currentCompareUids || !currentCompareUids.includes(p.uid)) return;
-            fillCompareExtras(scope, p, extras);
-        });
-    });
+function findCompareValueElement(scope, uid, type) {
+    const selector = type === "height" ? ".cmp-height" : ".cmp-weight";
+    return Array.from(scope.querySelectorAll(selector)).find(el => el.dataset.uid === uid) || null;
 }
 
 function renderComparisonGrid(uidA, uidB) {
@@ -1419,10 +1536,19 @@ function renderComparisonGrid(uidA, uidB) {
     if (!a || !b) return;
     const grid = document.querySelector("#detail-content .compare-grid");
     if (!grid) return;
-
     grid.innerHTML = buildCompareColumn(a, b) + buildCompareColumn(b, a);
     bindCompareImageFallbacks(grid);
-    loadCompareExtras(grid, a, b);
+
+    [a, b].forEach(p => {
+        fetchPokemonExtras(p.spriteId).then(extras => {
+            if (currentCompareUids && currentCompareUids.includes(p.uid)) {
+                const hEl = findCompareValueElement(grid, p.uid, "height");
+                const wEl = findCompareValueElement(grid, p.uid, "weight");
+                if (hEl) hEl.textContent = extras.height;
+                if (wEl) wEl.textContent = extras.weight;
+            }
+        });
+    });
 }
 
 function openComparison(uidA, uidB) {
@@ -1466,7 +1592,16 @@ function openComparison(uidA, uidB) {
     });
     content.querySelector("#cmp-close").addEventListener("click", closeDetail);
 
-    loadCompareExtras(grid, a, b);
+    [a, b].forEach(p => {
+        fetchPokemonExtras(p.spriteId).then(extras => {
+            if (currentCompareUids && currentCompareUids.includes(p.uid)) {
+                const hEl = findCompareValueElement(content, p.uid, "height");
+                const wEl = findCompareValueElement(content, p.uid, "weight");
+                if (hEl) hEl.textContent = extras.height;
+                if (wEl) wEl.textContent = extras.weight;
+            }
+        });
+    });
 
     document.getElementById("detail-panel").scrollTop = 0;
 }

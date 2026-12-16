@@ -1,45 +1,47 @@
 # Infinity Nexus
 
-A collection of HTML-5 browser games that require no external dependecies or frameworks.
+A number of HTML5 browser games. No frameworks, no build steps, no external dependencies — just click through the website and play.
 
-## Overview
+## What this is
 
-Infinity Nexus is a pure HTML/JavaScript platform with many games in diverse genres.
+Infinity Nexus is a collection of games written in plain HTML, CSS, and JavaScript. Everything runs client-side in the browser, so there's nothing to install and nothing to compile.
 
-## Key Features
+## Features
 
-- **Framework-Free Architecture** – Pure HTML5 and JavaScript for optimal performance and minimal overhead
-- **Fully Responsive** – Seamless experience across desktop, tablet, and mobile devices
-- **Persistent Storage** – Automatic game state persistence via browser local storage
-- **Polished Animations** – CSS3-based transitions and particle effects for enhanced visual feedback
-- **Intuitive Interface** – Accessible controls and clear gameplay mechanics
-- **No External Dependencies** – Self-contained HTML files with zero build process requirements
-- **Diverse Game Library** – Comprehensive selection spanning multiple genres and difficulty levels
+- Pure HTML5 and JavaScript — no frameworks or libraries
+- Works on desktop, tablet, and mobile
+- Saves your progress automatically using browser local storage
+- CSS3 transitions and particle effects for visuals
+- Controls are straightforward and accessible
+- Each game is a self-contained HTML file
+- Games span multiple genres and difficulty levels
 
 ## Contributing
 
-Contributions are welcome and can take the following forms:
+If you want to help out, here are some ways:
 
-- **Bug Reports** – Document issues and unexpected behavior
-- **Feature Requests** – Suggest improvements or new game concepts
-- **Pull Requests** – Submit code improvements and enhancements
-- **Feedback** – Share gameplay experience and suggestions
+- Report bugs or unexpected behavior
+- Suggest features or new game ideas
+- Submit pull requests with fixes or improvements
+- Share feedback about your experience
 
 ## License & Attribution
 
-This project is distributed under the **MIT License**.
+MIT License.
 
-**Usage Requirements:**
-- Attribution to the original author (me) is required when utilizing this code
-- Commercial use or redistribution for profit is prohibited
+If you use this code:
+- Credit the original author (me)
+- Don't use the code for money
 
-**Credits & Inspirations:**
+## Credits
+
 - Pokémon Emerald (GBA)
 - Pokémon FireRed (GBA)
 - HexManiacAdvance
 - EmulatorJS
 - Mike's ROM Base
-- Github Copilot
+- GitHub Copilot
 
 ---
-© 2026 Littletree866 – All rights reserved under MIT License
+
+© 2026 — MIT License

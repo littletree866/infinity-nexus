@@ -23,8 +23,8 @@ const StorageManager = {
     }
 };
 
-const CURRENT_VERSION = '1.3.2b';
-const LATEST_UPDATE_DATE = 'November 28, 2026';
+const CURRENT_VERSION = '1.3.3';
+const LATEST_UPDATE_DATE = 'December 23, 2026';
 
 function initTheme() {
     const savedTheme = StorageManager.get('theme') || 'dark';
@@ -67,11 +67,9 @@ function showAnnouncement(isNewUser, previousVersion) {
             <p>This update brings major improvements to games!</p>
             <h3>Major Updates Include:</h3>
             <ul>
-                <li>Organization of code structure</li>
-                <li>New Game: Starfarer</li>
-                <li>Pokédex Update</li>
-                <li>Seperate CSS and JS files for better performance</li>
-                <li>Bugfixes</li>
+                <li>Reorganization of code structure</li>
+                <li>Bugfixes of Game Corner</li>
+                <li>Remade top bar of mainpages and homepage</li>
             </ul>
             <p style="margin-top: 16px; font-size: 0.95rem; color: var(--text-muted);">
                 For detailed release notes, visit the <a href="info/updateinfo/news/index.html">News & Updates</a> page.
@@ -86,11 +84,9 @@ function showAnnouncement(isNewUser, previousVersion) {
             <p>Check out this update with lots of improvements!</p>
             <h3>Key Improvements:</h3>
             <ul>
-                <li>Organization of code structure</li>
-                <li>New Game: Starfarer</li>
-                <li>Pokédex Update</li>
-                <li>Seperate CSS and JS files for better performance</li>
-                <li>Bugfixes</li>
+                <li>Reorganization of code structure</li>
+                <li>Bugfixes of Game Corner</li>
+                <li>Remade top bar of mainpages and homepage</li>
             </ul>
             <p style="margin-top: 16px; font-size: 0.95rem; color: var(--text-muted);">
                 <a href="info/updateinfo/news/index.html" style="font-weight: 600;">View Full Changelog →</a>

@@ -8,10 +8,9 @@ Infinity Nexus is a collection of games written in plain HTML, CSS, and JavaScri
 
 ## Features
 
-- Pure HTML5 and JavaScript — no frameworks or libraries
+- Pure HTML5 and JavaScript 
 - Works on desktop, tablet, and mobile
-- Saves your progress automatically using browser local storage
-- CSS3 transitions and particle effects for visuals
+- Visuals written with CSS, few font libraries are loaded from Google fonts
 - Controls are straightforward and accessible
 - Each game is a self-contained HTML file
 - Games span multiple genres and difficulty levels

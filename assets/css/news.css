@@ -34,7 +34,7 @@ body {
   flex-direction: column;
   background: var(--bg-primary);
   color: var(--text-primary);
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   line-height: 1.8;
 }
 

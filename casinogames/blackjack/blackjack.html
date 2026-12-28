@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -12,23 +12,26 @@
     <link rel="stylesheet" href="blackjack.css">
 </head>
 <body>
-<a href="../../mainpages/casino/casino.html" class="home-btn"><i class="fas fa-home"></i> Casino</a>
 <div class="game-wrapper">
     <div class="game-panel">
         <div class="casino-header">
             <div class="title-section">
                 <h1>Blackjack</h1>
             </div>
-            <div class="stats-grid">
-                <div class="stat"><div class="stat-label">Chips</div><div class="stat-value" id="balanceValue">1000</div></div>
-                <div class="stat"><div class="stat-label">Bet</div><div class="stat-value" id="betAmount">0</div></div>
-                <div class="stat"><div class="stat-label">Status</div><div class="stat-value" id="gameStateLabel">● Ready</div></div>
+            <div class="header-right">
+                <div class="stats-grid">
+                    <div class="stat"><div class="stat-label">Chips</div><div class="stat-value" id="balanceValue">1000</div></div>
+                    <div class="stat"><div class="stat-label">Bet</div><div class="stat-value" id="betAmount">0</div></div>
+                    <div class="stat"><div class="stat-label">Status</div><div class="stat-value" id="gameStateLabel">Ready</div></div>
+                </div>
+                <button class="settings-btn" id="openSettingsBtn" title="Settings & Rules" aria-label="Settings and rules">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
             </div>
         </div>
 
-        
         <div class="betting-zone">
-            <div class="bet-title">✦ Place your wager ✦</div>
+            <div class="bet-title">Place your wager</div>
             <div class="chips-container">
                 <div class="chip" data-bet="1">$1</div>
                 <div class="chip" data-bet="5">$5</div>
@@ -38,15 +41,13 @@
                 <div class="chip" data-bet="100">$100</div>
                 <div class="chip" data-bet="500">$500</div>
                 <div class="chip" data-bet="1000">$1000</div>
-                
             </div>
             <div class="bet-actions">
-                <button class="action-btn" id="clearBetBtn">⟳ Clear</button>
-                <button class="action-btn primary" id="dealGameBtn">♠ Deal ♠</button>
+                <button class="action-btn" id="clearBetBtn">Clear</button>
+                <button class="action-btn primary" id="dealGameBtn">Deal</button>
             </div>
         </div>
 
-        
         <div class="cards-arena">
             <div class="hand">
                 <div class="hand-header">
@@ -63,22 +64,99 @@
                 </div>
                 <div class="cards-row" id="playerHandContainer"></div>
             </div>
+
+            <div class="hand hidden-control" id="splitHandContainer">
+                <div class="hand-header">
+                    <span class="hand-title">Split hand</span>
+                    <span class="score-badge" id="splitScoreLabel"><span class="score-display" id="splitScore">0</span><span class="card-count" id="splitCardCount"></span></span>
+                </div>
+                <div class="cards-row" id="splitHandCards"></div>
+            </div>
         </div>
 
-        
-        <div class="status-area" id="resultBox" class="result-space"></div>
+        <div class="status-area" id="resultBox"></div>
 
         <div class="game-controls" id="actionButtons">
-            <button class="action-btn" id="hitActionBtn" class="hidden-control">Hit</button>
-            <button class="action-btn" id="standActionBtn" class="hidden-control"> Stand</button>
-            <button class="action-btn primary" id="newRoundBtn" class="hidden-control">New round</button>
-        </div>
-
-        <div class="rules-footer">
-            <span>Dealer stands on 17 | Ace = 1 or 11</span>
+            <button class="action-btn" id="hitActionBtn">Hit</button>
+            <button class="action-btn" id="standActionBtn">Stand</button>
+            <button class="action-btn" id="doubleActionBtn">Double</button>
+            <button class="action-btn" id="splitActionBtn">Split</button>
+            <button class="action-btn" id="insuranceBtn">Insurance</button>
+            <button class="action-btn primary" id="newRoundBtn">New round</button>
         </div>
     </div>
 </div>
-    <script src="blackjack.js" defer></script>
+
+<!-- Settings / Rules Modal -->
+<div class="modal-overlay hidden-control" id="settingsOverlay">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <div class="modal-header">
+            <h2 id="settingsTitle">Settings &amp; Rules</h2>
+            <button class="modal-close" id="closeSettingsBtn" aria-label="Close settings">&times;</button>
+        </div>
+        <div class="modal-body">
+            <section class="settings-section">
+                <h3>Rules</h3>
+                <ul class="rules-list">
+                    <li>Dealer stands on all 17 (including soft 17).</li>
+                    <li>Blackjack pays 3:2.</li>
+                    <li>Insurance pays 2:1, offered when dealer shows an Ace.</li>
+                    <li>Double down on any first two cards.</li>
+                    <li>Split up to 3 times (4 hands max).</li>
+                    <li>Split Aces receive one card each and cannot act further.</li>
+                    <li>Split hands may double after split.</li>
+                    <li>Push on equal totals.</li>
+                    <li>6-deck shoe, reshuffled at ~75% penetration.</li>
+                </ul>
+            </section>
+
+            <section class="settings-section">
+                <h3>Style</h3>
+                <label class="setting-row">
+                    <span>Theme</span>
+                    <select id="themeSelect">
+                        <option value="classic">Classic Gold</option>
+                        <option value="emerald">Emerald Felt</option>
+                        <option value="midnight">Midnight Blue</option>
+                    </select>
+                </label>
+                <label class="setting-row">
+                    <span>Accent intensity</span>
+                    <input type="range" id="accentRange" min="0" max="100" value="100">
+                </label>
+                <label class="setting-row">
+                    <span>Reduce motion</span>
+                    <input type="checkbox" id="motionToggle">
+                </label>
+                <label class="setting-row">
+                    <span>Compact layout</span>
+                    <input type="checkbox" id="compactToggle">
+                </label>
+            </section>
+
+            <section class="settings-section">
+                <h3>Gameplay</h3>
+                <label class="setting-row">
+                    <span>Keep my bet between rounds</span>
+                    <input type="checkbox" id="keepBetToggle" checked>
+                </label>
+                <label class="setting-row">
+                    <span>Show card counts</span>
+                    <input type="checkbox" id="cardCountToggle" checked>
+                </label>
+                <label class="setting-row">
+                    <span>Fast dealer</span>
+                    <input type="checkbox" id="fastDealerToggle">
+                </label>
+                <label class="setting-row">
+                    <span>Confirm before Deal</span>
+                    <input type="checkbox" id="confirmDealToggle">
+                </label>
+            </section>
+        </div>
+    </div>
+</div>
+
+<script src="blackjack.js" defer></script>
 </body>
 </html>

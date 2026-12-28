@@ -1,353 +1,668 @@
-let balance = 1000;
+﻿function setCookie(name, value, days = 365) {
+    const expires = new Date(Date.now() + days * 864e5).toUTCString();
+    document.cookie = `${encodeURIComponent(name)}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
+}
+function getCookie(name) {
+    return document.cookie.split('; ').reduce((r, v) => {
+        const parts = v.split('=');
+        return parts[0] === encodeURIComponent(name) ? decodeURIComponent(parts[1]) : r;
+    }, '');
+}
+
+const SUIT_HEARTS = '\u2665';
+const SUIT_DIAMONDS = '\u2666';
+const SUIT_SPADES = '\u2660';
+const SUIT_CLUBS = '\u2663';
+const CARD_BACK = '\u{1F0A0}';
+
+const DEFAULT_SETTINGS = {
+    theme: 'classic',
+    accent: 100,
+    reducedMotion: false,
+    compact: false,
+    keepBet: true,
+    showCardCount: true,
+    fastDealer: false,
+    confirmDeal: false
+};
+let settings = { ...DEFAULT_SETTINGS };
+
+function loadSettings() {
+    try {
+        const raw = getCookie('blackjack_settings');
+        if (raw) settings = { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+    } catch (e) { settings = { ...DEFAULT_SETTINGS }; }
+}
+function saveSettings() {
+    setCookie('blackjack_settings', JSON.stringify(settings));
+}
+function applySettings() {
+    document.body.setAttribute('data-theme', settings.theme);
+    document.documentElement.style.setProperty('--accent-strength', settings.accent / 100);
+    document.body.classList.toggle('reduced-motion', settings.reducedMotion);
+    document.body.classList.toggle('compact', settings.compact);
+
+    const themeSel = document.getElementById('themeSelect');
+    const accentRange = document.getElementById('accentRange');
+    const motionToggle = document.getElementById('motionToggle');
+    const compactToggle = document.getElementById('compactToggle');
+    const keepBetToggle = document.getElementById('keepBetToggle');
+    const cardCountToggle = document.getElementById('cardCountToggle');
+    const fastDealerToggle = document.getElementById('fastDealerToggle');
+    const confirmDealToggle = document.getElementById('confirmDealToggle');
+
+    if (themeSel) themeSel.value = settings.theme;
+    if (accentRange) accentRange.value = settings.accent;
+    if (motionToggle) motionToggle.checked = settings.reducedMotion;
+    if (compactToggle) compactToggle.checked = settings.compact;
+    if (keepBetToggle) keepBetToggle.checked = settings.keepBet;
+    if (cardCountToggle) cardCountToggle.checked = settings.showCardCount;
+    if (fastDealerToggle) fastDealerToggle.checked = settings.fastDealer;
+    if (confirmDealToggle) confirmDealToggle.checked = settings.confirmDeal;
+}
+
+const INITIAL_BALANCE = 1000;
+const DECKS = 6;
+const RESHUFFLE_PENETRATION = 0.75;
+
+let balance = INITIAL_BALANCE;
 let currentBet = 0;
-let playerCards = [];
+let lastBet = 0;
+let insuranceBet = 0;
+let insuranceOffered = false;
+
+let shoe = [];
+let cutCard = 0;
+
 let dealerCards = [];
-let gameActive = false;     // game in progress (hitting/standing)
 let dealerRevealed = false;
-let deck = [];
-let cardsUsed = 0;
+
+let playerHands = [];
+let activeHandIndex = 0;
+
+let gameActive = false;
+let phase = 'betting';
 
 const balanceSpan = document.getElementById('balanceValue');
 const betSpan = document.getElementById('betAmount');
 const dealerScoreSpan = document.getElementById('dealerScore');
-const playerScoreSpan = document.getElementById('playerScore');
 const dealerCardCount = document.getElementById('dealerCardCount');
-const playerCardCount = document.getElementById('playerCardCount');
 const dealerContainer = document.getElementById('dealerHandContainer');
+const playerScoreSpan = document.getElementById('playerScore');
+const playerCardCount = document.getElementById('playerCardCount');
 const playerContainer = document.getElementById('playerHandContainer');
+const splitHandContainer = document.getElementById('splitHandContainer');
+const splitHandCards = document.getElementById('splitHandCards');
+const splitScoreSpan = document.getElementById('splitScore');
+const splitCardCount = document.getElementById('splitCardCount');
 const resultBox = document.getElementById('resultBox');
 const hitBtn = document.getElementById('hitActionBtn');
 const standBtn = document.getElementById('standActionBtn');
+const doubleBtn = document.getElementById('doubleActionBtn');
+const splitBtn = document.getElementById('splitActionBtn');
+const insuranceBtn = document.getElementById('insuranceBtn');
 const newRoundBtn = document.getElementById('newRoundBtn');
 const dealBtn = document.getElementById('dealGameBtn');
 const clearBetBtn = document.getElementById('clearBetBtn');
 const gameStateLabel = document.getElementById('gameStateLabel');
 const chipElements = document.querySelectorAll('.chip');
+const openSettingsBtn = document.getElementById('openSettingsBtn');
+const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+const settingsOverlay = document.getElementById('settingsOverlay');
 
-const suits = ['♥', '♦', '♠', '♣'];
+const suits = [SUIT_HEARTS, SUIT_DIAMONDS, SUIT_SPADES, SUIT_CLUBS];
 const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 
-function initializeDeck() {
-    deck = [];
-    for (let suit of suits) {
-        for (let rank of ranks) {
-            deck.push({ rank, suit });
+function buildShoe() {
+    shoe = [];
+    for (let d = 0; d < DECKS; d++) {
+        for (const suit of suits) {
+            for (const rank of ranks) shoe.push({ rank, suit });
         }
     }
-    shuffleDeck();
-    cardsUsed = 0;
+    shuffle(shoe);
+    cutCard = Math.floor(shoe.length * RESHUFFLE_PENETRATION);
 }
-
-function shuffleDeck() {
-    for (let i = deck.length - 1; i > 0; i--) {
+function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [deck[i], deck[j]] = [deck[j], deck[i]];
+        [arr[i], arr[j]] = [arr[j], arr[i]];
     }
 }
-
-function getRandomCard() {
-    if (cardsUsed >= 52) {
-        initializeDeck();
-    }
-    const card = deck[cardsUsed];
-    cardsUsed++;
-    return card;
+function drawCard() {
+    if (shoe.length === 0 || shoe.length <= cutCard) buildShoe();
+    return shoe.pop();
 }
 
-function computeHandTotal(hand) {
-    let sum = 0;
-    let aces = 0;
-    for (let card of hand) {
-        if (card.rank === 'A') {
-            aces++;
-            sum += 11;
-        } else if (['K', 'Q', 'J'].includes(card.rank)) {
-            sum += 10;
-        } else {
-            sum += parseInt(card.rank);
-        }
-    }
-    while (sum > 21 && aces > 0) {
-        sum -= 10;
-        aces--;
-    }
-    return sum;
+function cardValue(card) {
+    if (card.rank === 'A') return 11;
+    if (['K', 'Q', 'J', '10'].includes(card.rank)) return 10;
+    return parseInt(card.rank, 10);
 }
+function handTotal(cards) {
+    let total = 0, aces = 0;
+    for (const c of cards) {
+        total += cardValue(c);
+        if (c.rank === 'A') aces++;
+    }
+    while (total > 21 && aces > 0) { total -= 10; aces--; }
+    return total;
+}
+function isBlackjack(cards) { return cards.length === 2 && handTotal(cards) === 21; }
+function isBust(cards) { return handTotal(cards) > 21; }
 
-function renderCardElement(card, hidden = false) {
+function renderCard(card, hidden = false) {
     const div = document.createElement('div');
     div.className = 'card';
     if (hidden) {
         div.classList.add('card-back');
-        div.innerHTML = `<div class="card-back-symbol">🂠</div>`;
+        div.innerHTML = `<div class="card-back-symbol">${CARD_BACK}</div>`;
         return div;
     }
-    const isRed = card.suit === '♥' || card.suit === '♦';
+    const isRed = card.suit === SUIT_HEARTS || card.suit === SUIT_DIAMONDS;
     div.setAttribute('data-suit', card.suit);
-    let rankDisplay = card.rank;
-    if (card.rank === 'A') rankDisplay = 'A';
-    else if (card.rank === 'J') rankDisplay = 'J';
-    else if (card.rank === 'Q') rankDisplay = 'Q';
-    else if (card.rank === 'K') rankDisplay = 'K';
     div.innerHTML = `
-        <div class="corner corner-top">${rankDisplay}<br>${card.suit}</div>
+        <div class="corner corner-top">${card.rank}<br>${card.suit}</div>
         <div class="card-suit-large">${card.suit}</div>
-        <div class="corner corner-bottom">${rankDisplay}<br>${card.suit}</div>
+        <div class="corner corner-bottom">${card.rank}<br>${card.suit}</div>
     `;
     if (isRed) div.style.color = '#c33';
     return div;
 }
+function renderHand(container, cards, hiddenSecond = false) {
+    container.innerHTML = '';
+    cards.forEach((c, i) => container.appendChild(renderCard(c, hiddenSecond && i === 1)));
+}
+
+function updateChipAffordability() {
+    chipElements.forEach(chip => {
+        const val = parseInt(chip.getAttribute('data-bet'), 10);
+        const wouldExceed = (currentBet + val) > balance;
+        const disabled = gameActive || wouldExceed;
+        chip.disabled = disabled;
+        chip.style.opacity = disabled ? '0.35' : '1';
+        chip.classList.toggle('active-chip', val === currentBet && !gameActive && balance >= currentBet);
+    });
+}
+
+function ensureBetIsAffordable() {
+    if (!gameActive && currentBet > balance) {
+        currentBet = 0;
+        setStatus('Bet cleared: not enough chips.', 'lose-message');
+        setTimeout(() => { if (!gameActive && currentBet === 0) setStatus(''); }, 1400);
+    }
+}
 
 function updateUI() {
+    ensureBetIsAffordable();
+
     balanceSpan.innerText = Math.floor(balance);
     betSpan.innerText = currentBet;
-    playerContainer.innerHTML = '';
-    playerCards.forEach(card => {
-        playerContainer.appendChild(renderCardElement(card, false));
-    });
-    dealerContainer.innerHTML = '';
-    dealerCards.forEach((card, idx) => {
-        if (!dealerRevealed && idx === 1 && gameActive) {
-            dealerContainer.appendChild(renderCardElement(card, true));
-        } else {
-            dealerContainer.appendChild(renderCardElement(card, false));
-        }
-    });
-    const playerTotal = computeHandTotal(playerCards);
-    playerScoreSpan.innerText = playerTotal;
-    playerCardCount.innerText = playerCards.length + ' card' + (playerCards.length !== 1 ? 's' : '');
-    
+
+    renderHand(dealerContainer, dealerCards, !dealerRevealed && gameActive);
     if (dealerRevealed || !gameActive) {
-        const dealerTotal = computeHandTotal(dealerCards);
-        dealerScoreSpan.innerText = dealerTotal;
+        dealerScoreSpan.innerText = handTotal(dealerCards);
+    } else if (dealerCards.length > 0) {
+        dealerScoreSpan.innerText = handTotal([dealerCards[0]]);
     } else {
-        if (dealerCards.length > 0) {
-            const firstCardTotal = computeHandTotal([dealerCards[0]]);
-            dealerScoreSpan.innerText = firstCardTotal;
-        } else {
-            dealerScoreSpan.innerText = '?';
-        }
+        dealerScoreSpan.innerText = '?';
     }
-    dealerCardCount.innerText = dealerCards.length + ' card' + (dealerCards.length !== 1 ? 's' : '');
-    chipElements.forEach(chip => {
-        const betVal = parseInt(chip.getAttribute('data-bet'));
-        chip.style.opacity = (gameActive || balance < betVal) ? '0.5' : '1';
-        chip.disabled = gameActive || balance < betVal;
-    });
-    dealBtn.disabled = gameActive || currentBet === 0 || balance < currentBet;
+    dealerCardCount.innerText = settings.showCardCount
+        ? `${dealerCards.length} card${dealerCards.length !== 1 ? 's' : ''}` : '';
+
+    const mainHand = playerHands[0];
+    if (mainHand) {
+        renderHand(playerContainer, mainHand.cards);
+        playerScoreSpan.innerText = handTotal(mainHand.cards);
+        playerCardCount.innerText = settings.showCardCount
+            ? `${mainHand.cards.length} card${mainHand.cards.length !== 1 ? 's' : ''}` : '';
+    } else {
+        playerContainer.innerHTML = '';
+        playerScoreSpan.innerText = '0';
+        playerCardCount.innerText = '';
+    }
+
+    if (playerHands.length > 1) {
+        splitHandContainer.classList.remove('hidden-control');
+        const splitHand = playerHands[1];
+        renderHand(splitHandCards, splitHand.cards);
+        splitScoreSpan.innerText = handTotal(splitHand.cards);
+        splitCardCount.innerText = settings.showCardCount
+            ? `${splitHand.cards.length} card${splitHand.cards.length !== 1 ? 's' : ''}` : '';
+    } else {
+        splitHandContainer.classList.add('hidden-control');
+    }
+
+    updateChipAffordability();
+
+    dealBtn.disabled = gameActive || currentBet <= 0 || balance < currentBet;
     clearBetBtn.disabled = gameActive;
-    if (!gameActive) {
+
+    if (phase === 'player') {
+        const hand = playerHands[activeHandIndex];
+        hitBtn.style.display = 'inline-block';
+        standBtn.style.display = 'inline-block';
+        const canDouble = hand.cards.length === 2 && !hand.isSplitAce && balance >= hand.bet;
+        doubleBtn.style.display = canDouble ? 'inline-block' : 'none';
+        const canSplit = playerHands.length < 4 && hand.cards.length === 2 &&
+            cardValue(hand.cards[0]) === cardValue(hand.cards[1]) && balance >= hand.bet;
+        splitBtn.style.display = canSplit ? 'inline-block' : 'none';
+        insuranceBtn.style.display = 'none';
+        newRoundBtn.style.display = 'none';
+        dealBtn.style.display = 'none';
+        clearBetBtn.style.display = 'none';
+    } else if (phase === 'insurance') {
+        hitBtn.style.display = 'none';
+        standBtn.style.display = 'inline-block';
+        standBtn.innerText = 'No insurance';
+        doubleBtn.style.display = 'none';
+        splitBtn.style.display = 'none';
+        insuranceBtn.style.display = 'inline-block';
+        insuranceBtn.disabled = balance < Math.floor(currentBet / 2);
+        newRoundBtn.style.display = 'none';
+        dealBtn.style.display = 'none';
+        clearBetBtn.style.display = 'none';
+    } else if (phase === 'settled') {
         hitBtn.style.display = 'none';
         standBtn.style.display = 'none';
+        doubleBtn.style.display = 'none';
+        splitBtn.style.display = 'none';
+        insuranceBtn.style.display = 'none';
+        newRoundBtn.style.display = 'inline-block';
+        dealBtn.style.display = 'none';
+        clearBetBtn.style.display = 'none';
+    } else {
+        hitBtn.style.display = 'none';
+        standBtn.style.display = 'none';
+        doubleBtn.style.display = 'none';
+        splitBtn.style.display = 'none';
+        insuranceBtn.style.display = 'none';
+        newRoundBtn.style.display = 'none';
+        dealBtn.style.display = 'inline-block';
+        clearBetBtn.style.display = 'inline-block';
+    }
+    if (phase !== 'insurance') standBtn.innerText = 'Stand';
+}
+
+function setStatus(text, type = '') {
+    resultBox.innerHTML = text ? `<div class="result-message ${type}">${text}</div>` : '';
+}
+function setGameState(label, color) {
+    gameStateLabel.innerText = label;
+    gameStateLabel.style.color = color;
+}
+
+function saveBalance() { setCookie('blackjack_balance', Math.floor(balance)); }
+function loadBalance() {
+    const saved = getCookie('blackjack_balance');
+    const parsed = parseInt(saved, 10);
+    if (!isNaN(parsed) && parsed > 0) {
+        balance = parsed;
+    } else {
+        balance = INITIAL_BALANCE;
+        saveBalance();
     }
 }
 
-function setGameStatusMessage(text, type = '') {
-    resultBox.innerHTML = `<div class="result-message ${type}">${text}</div>`;
+function setBet(amount) {
+    if (gameActive) return;
+
+    if (amount === currentBet) {
+        currentBet = 0;
+    } else if (currentBet + amount <= balance) {
+        currentBet += amount;
+    } else {
+        setStatus('Not enough chips for that bet!', 'lose-message');
+        setTimeout(() => { if (!gameActive) setStatus(''); }, 1200);
+        return;
+    }
+    lastBet = currentBet;
+    saveLastBet();
+    updateUI();
+}
+function clearBet() {
+    if (!gameActive) {
+        currentBet = 0;
+        lastBet = 0;
+        saveLastBet();
+        updateUI();
+    }
+}
+function saveLastBet() { setCookie('blackjack_lastbet', lastBet); }
+function loadLastBet() {
+    const saved = parseInt(getCookie('blackjack_lastbet'), 10);
+    if (!isNaN(saved) && saved > 0) lastBet = saved;
 }
 
-function clearMessage() {
-    resultBox.innerHTML = '';
-}
+function startRound() {
+    if (gameActive || currentBet <= 0 || balance < currentBet) return;
 
-function resetGameUIForNewRound() {
-    gameActive = false;
+    if (settings.confirmDeal) {
+        const ok = window.confirm(`Deal for $${currentBet}?`);
+        if (!ok) return;
+    }
+
+    balance -= currentBet;
+    saveBalance();
+
+    gameActive = true;
     dealerRevealed = false;
-    playerCards = [];
+    insuranceBet = 0;
+    insuranceOffered = false;
+
+    playerHands = [{ cards: [], bet: currentBet, isDone: false, isSplitAce: false, isDoubled: false, isSurrendered: false }];
+    activeHandIndex = 0;
     dealerCards = [];
-    hitBtn.style.display = 'none';
-    standBtn.style.display = 'none';
-    newRoundBtn.style.display = 'none';
-    dealBtn.style.display = 'inline-block';
-    clearBetBtn.style.display = 'inline-block';
-    gameStateLabel.innerText = '● Ready';
-    gameStateLabel.style.color = '#9aff9e';
-    clearMessage();
-    updateUI();
-}
 
-function endGame(outcome, message, payoutModifier = 1, winAmountAdjust = 0) {
-    gameActive = false;
-    dealerRevealed = true;
-    if (outcome === 'win') {
-        let winnings = currentBet * payoutModifier;
-        if (winAmountAdjust) winnings = winAmountAdjust;
-        balance += winnings * 2; // return original bet + winnings
-        setGameStatusMessage(`${message}  +$${winnings} `, 'win-message');
-    } else if (outcome === 'lose') {
-        setGameStatusMessage(`${message}  -$${currentBet} `, 'lose-message');
-    } else if (outcome === 'push') {
-        balance += currentBet; // return bet
-        setGameStatusMessage(`${message}  Bet returned`, 'push-message');
+    playerHands[0].cards.push(drawCard());
+    dealerCards.push(drawCard());
+    playerHands[0].cards.push(drawCard());
+    dealerCards.push(drawCard());
+
+    setStatus('');
+    updateUI();
+
+    const dealerUp = dealerCards[0];
+    if (dealerUp.rank === 'A' && balance >= Math.floor(currentBet / 2)) {
+        phase = 'insurance';
+        insuranceOffered = true;
+        setGameState('Insurance?', '#ffd966');
+        setStatus('Dealer shows an Ace. Insurance? Pays 2:1.', 'push-message');
+        updateUI();
+        return;
     }
-    gameStateLabel.innerText = '● Game over';
-    gameStateLabel.style.color = '#ffaa66';
-    saveBalanceToLocal();
-    updateUI();
-    hitBtn.style.display = 'none';
-    standBtn.style.display = 'none';
-    newRoundBtn.style.display = 'inline-block';
-    dealBtn.style.display = 'none';
-    clearBetBtn.style.display = 'none';
+    proceedAfterInsurance();
 }
 
-function checkNaturalBlackjack() {
-    const playerTotal = computeHandTotal(playerCards);
-    if (playerTotal === 21 && playerCards.length === 2) {
+function proceedAfterInsurance() {
+    const playerBJ = isBlackjack(playerHands[0].cards);
+    const dealerUp = dealerCards[0];
+    const dealerPeek = dealerUp.rank === 'A' || cardValue(dealerUp) === 10;
+    const dealerBJ = isBlackjack(dealerCards);
+
+    if (dealerPeek && dealerBJ) {
         dealerRevealed = true;
-        const dealerTotal = computeHandTotal(dealerCards);
-        if (dealerTotal === 21 && dealerCards.length === 2) {
-            endGame('push', "Blackjack push! Both have 21.", 0);
-        } else {
-            const blackjackPayout = Math.floor(currentBet * 1.5);
-            endGame('win', "Blackjack! Instant royale victory!", 1.5, blackjackPayout);
+        if (playerBJ) settlePush(playerHands[0], 'Push! Both have Blackjack.');
+        else settleLose(playerHands[0], 'Dealer has Blackjack.');
+        if (insuranceBet > 0) {
+            balance += insuranceBet * 3;
+            setStatus((resultBox.innerText || '') + ` Insurance pays +$${insuranceBet * 2}.`, 'win-message');
+            saveBalance();
         }
-        return true;
+        finishRound();
+        return;
     }
-    return false;
+
+    if (playerBJ) {
+        dealerRevealed = true;
+        settleWin(playerHands[0], 'Blackjack! Pays 3:2.', 1.5);
+        finishRound();
+        return;
+    }
+
+    phase = 'player';
+    setGameState('In play', '#ffd966');
+    updateUI();
+}
+
+function playerHit() {
+    if (phase !== 'player') return;
+    const hand = playerHands[activeHandIndex];
+    hand.cards.push(drawCard());
+    updateUI();
+    if (isBust(hand.cards)) { hand.isDone = true; advanceHand(); }
+    else if (handTotal(hand.cards) === 21) { hand.isDone = true; advanceHand(); }
+}
+function playerStand() {
+    if (phase !== 'player') return;
+    const hand = playerHands[activeHandIndex];
+    hand.isDone = true;
+    advanceHand();
+}
+function playerDouble() {
+    if (phase !== 'player') return;
+    const hand = playerHands[activeHandIndex];
+    if (hand.cards.length !== 2 || hand.isSplitAce) return;
+    if (balance < hand.bet) return;
+    balance -= hand.bet;
+    saveBalance();
+    hand.bet *= 2;
+    hand.isDoubled = true;
+    hand.cards.push(drawCard());
+    hand.isDone = true;
+    updateUI();
+    advanceHand();
+}
+function playerSplit() {
+    if (phase !== 'player') return;
+    const hand = playerHands[activeHandIndex];
+    if (hand.cards.length !== 2) return;
+    if (cardValue(hand.cards[0]) !== cardValue(hand.cards[1])) return;
+    if (playerHands.length >= 4) return;
+    if (balance < hand.bet) return;
+
+    balance -= hand.bet;
+    saveBalance();
+
+    const isAces = hand.cards[0].rank === 'A';
+    const movedCard = hand.cards.pop();
+    const newHand = {
+        cards: [movedCard, drawCard()],
+        bet: hand.bet,
+        isDone: false,
+        isSplitAce: isAces,
+        isDoubled: false,
+        isSurrendered: false
+    };
+    hand.cards.push(drawCard());
+    hand.isSplitAce = isAces;
+    playerHands.splice(activeHandIndex + 1, 0, newHand);
+
+    if (isAces) { hand.isDone = true; newHand.isDone = true; advanceHand(); }
+    else updateUI();
+}
+function advanceHand() {
+    let next = activeHandIndex + 1;
+    while (next < playerHands.length && playerHands[next].isDone) next++;
+    if (next < playerHands.length) {
+        activeHandIndex = next;
+        updateUI();
+    } else {
+        phase = 'dealer';
+        dealerTurn();
+    }
 }
 
 function dealerTurn() {
     dealerRevealed = true;
     updateUI();
-    let dealerTotal = computeHandTotal(dealerCards);
+
+    const anyLive = playerHands.some(h => !isBust(h.cards) && !h.isSurrendered);
+    if (!anyLive) { settleAll(); return; }
+
     const interval = setInterval(() => {
-        dealerTotal = computeHandTotal(dealerCards);
-        if (dealerTotal < 17) {
-            dealerCards.push(getRandomCard());
+        const total = handTotal(dealerCards);
+        if (total < 17) {
+            dealerCards.push(drawCard());
             updateUI();
         } else {
             clearInterval(interval);
-            finalizeGameResult();
+            settleAll();
         }
-    }, 380);
+    }, settings.fastDealer ? 140 : 380);
 }
 
-function finalizeGameResult() {
-    const playerScore = computeHandTotal(playerCards);
-    const dealerScore = computeHandTotal(dealerCards);
-    if (playerScore > 21) {
-        endGame('lose', `Bust! You went over 21. Dealer wins.`, 0);
-    } else if (dealerScore > 21) {
-        endGame('win', `Dealer busts! You win!`, 1);
-    } else if (playerScore > dealerScore) {
-        endGame('win', `You win! ${playerScore} vs ${dealerScore}`, 1);
-    } else if (playerScore < dealerScore) {
-        endGame('lose', `Dealer wins! ${dealerScore} vs ${playerScore}`, 0);
-    } else {
-        endGame('push', `Push! Both have ${playerScore}`, 0);
-    }
+function settleWin(hand, message, multiplier = 1) {
+    const payout = Math.floor(hand.bet * multiplier);
+    balance += hand.bet + payout;
+    hand.result = 'win';
+    saveBalance();
+    return message + ` +$${payout}`;
+}
+function settleLose(hand, message) {
+    hand.result = 'lose';
+    return message + ` -$${hand.bet}`;
+}
+function settlePush(hand, message) {
+    balance += hand.bet;
+    hand.result = 'push';
+    saveBalance();
+    return message;
+}
+function settleAll() {
+    const dealerTotal = handTotal(dealerCards);
+    const dealerBust = dealerTotal > 21;
+    const dealerBJ = isBlackjack(dealerCards);
+    let messages = [];
+    let netWin = 0;
+
+    playerHands.forEach((hand, idx) => {
+        if (hand.isSurrendered) {
+            messages.push(`Hand ${idx + 1}: Surrendered. -$${Math.floor(hand.bet / 2)}`);
+            return;
+        }
+        const playerTotal = handTotal(hand.cards);
+        if (isBust(hand.cards)) messages.push(settleLose(hand, `Hand ${idx + 1}: Bust.`));
+        else if (dealerBust) messages.push(settleWin(hand, `Hand ${idx + 1}: Dealer busts!`));
+        else if (dealerBJ) messages.push(settleLose(hand, `Hand ${idx + 1}: Dealer Blackjack.`));
+        else if (playerTotal > dealerTotal) messages.push(settleWin(hand, `Hand ${idx + 1}: You win ${playerTotal} vs ${dealerTotal}.`));
+        else if (playerTotal < dealerTotal) messages.push(settleLose(hand, `Hand ${idx + 1}: Dealer wins ${dealerTotal} vs ${playerTotal}.`));
+        else messages.push(settlePush(hand, `Hand ${idx + 1}: Push at ${playerTotal}.`));
+    });
+
+    const type = netWin > 0 ? 'win-message' : (netWin < 0 ? 'lose-message' : 'push-message');
+    setStatus(messages.join(' '), type);
+    finishRound();
+}
+function finishRound() {
+    phase = 'settled';
+    gameActive = false;
+    dealerRevealed = true;
+    setGameState('Round over', '#ffaa66');
     updateUI();
+    saveBalance();
 }
 
-function startGame() {
-    if (currentBet <= 0 || balance < currentBet) return;
-    gameActive = true;
-    dealerRevealed = false;
-    balance -= currentBet;
-    updateUI();
-    playerCards = [getRandomCard(), getRandomCard()];
-    dealerCards = [getRandomCard(), getRandomCard()];
-    clearMessage();
-    hitBtn.style.display = 'inline-block';
-    standBtn.style.display = 'inline-block';
-    newRoundBtn.style.display = 'none';
-    gameStateLabel.innerText = '● In play';
-    gameStateLabel.style.color = '#ffd966';
-    updateUI();
-    const hasBJ = checkNaturalBlackjack();
-    if (hasBJ) {
-        gameActive = false;
-        updateUI();
-        return;
-    }
-    if (computeHandTotal(playerCards) === 21) {
-        dealerTurn();
-    }
+function takeInsurance() {
+    if (phase !== 'insurance') return;
+    const cost = Math.floor(currentBet / 2);
+    if (balance < cost) return;
+    balance -= cost;
+    insuranceBet = cost;
+    saveBalance();
+    setStatus('Insurance taken.', 'push-message');
+    proceedAfterInsurance();
 }
-
-function playerHit() {
-    if (!gameActive) return;
-    playerCards.push(getRandomCard());
-    updateUI();
-    const playerTotal = computeHandTotal(playerCards);
-    if (playerTotal > 21) {
-        dealerRevealed = true;
-        updateUI();
-        endGame('lose', `Bust! You exceeded 21.`, 0);
-    }
-}
-
-function playerStand() {
-    if (!gameActive) return;
-    dealerTurn();
+function declineInsurance() {
+    if (phase !== 'insurance') return;
+    insuranceBet = 0;
+    proceedAfterInsurance();
 }
 
 function newRound() {
     if (gameActive) return;
-    playerCards = [];
+    playerHands = [];
     dealerCards = [];
-    gameActive = false;
+    insuranceBet = 0;
+    insuranceOffered = false;
+    activeHandIndex = 0;
+    phase = 'betting';
     dealerRevealed = false;
-    currentBet = 0;
-    hitBtn.style.display = 'none';
-    standBtn.style.display = 'none';
-    newRoundBtn.style.display = 'none';
-    dealBtn.style.display = 'inline-block';
-    clearBetBtn.style.display = 'inline-block';
-    gameStateLabel.innerText = '● Ready';
-    gameStateLabel.style.color = '#9aff9e';
-    clearMessage();
-    updateUI();
-    saveBalanceToLocal();
-}
+    setStatus('');
+    setGameState('Ready', '#9aff9e');
 
-function setBet(amount) {
-    if (gameActive) return;
-    if (balance >= amount) {
-        currentBet = amount;
-        updateUI();
+    if (settings.keepBet && lastBet > 0 && balance >= lastBet) {
+        currentBet = lastBet;
     } else {
-        setGameStatusMessage("Insufficient balance!", 'lose-message');
-        setTimeout(() => clearMessage(), 1200);
-    }
-}
-
-function clearBet() {
-    if (!gameActive) {
         currentBet = 0;
-        updateUI();
-    }
-}
-
-function saveBalanceToLocal() {
-    localStorage.setItem('blackjack_royale_balance', Math.floor(balance));
-}
-
-function loadBalance() {
-    const saved = localStorage.getItem('blackjack_royale_balance');
-    if (saved && !isNaN(parseInt(saved))) {
-        balance = parseInt(saved);
-        if (balance <= 0) balance = 1000;
-    } else {
-        balance = 1000;
     }
     updateUI();
+    saveBalance();
+}
+
+function openSettings() {
+    settingsOverlay.classList.remove('hidden-control');
+}
+function closeSettings() {
+    settingsOverlay.classList.add('hidden-control');
 }
 
 chipElements.forEach(chip => {
-    chip.addEventListener('click', () => {
-        const val = parseInt(chip.getAttribute('data-bet'));
-        setBet(val);
-    });
+    chip.addEventListener('click', () => setBet(parseInt(chip.getAttribute('data-bet'), 10)));
 });
 clearBetBtn.addEventListener('click', clearBet);
-dealBtn.addEventListener('click', startGame);
+dealBtn.addEventListener('click', startRound);
 hitBtn.addEventListener('click', playerHit);
-standBtn.addEventListener('click', playerStand);
+doubleBtn.addEventListener('click', playerDouble);
+splitBtn.addEventListener('click', playerSplit);
+insuranceBtn.addEventListener('click', takeInsurance);
 newRoundBtn.addEventListener('click', newRound);
 
-initializeDeck();
+standBtn.addEventListener('click', () => {
+    if (phase === 'insurance') declineInsurance();
+    else playerStand();
+});
+
+openSettingsBtn.addEventListener('click', openSettings);
+closeSettingsBtn.addEventListener('click', closeSettings);
+settingsOverlay.addEventListener('click', (e) => {
+    if (e.target === settingsOverlay) closeSettings();
+});
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !settingsOverlay.classList.contains('hidden-control')) closeSettings();
+});
+
+document.getElementById('themeSelect').addEventListener('change', (e) => {
+    settings.theme = e.target.value;
+    saveSettings();
+    applySettings();
+});
+document.getElementById('accentRange').addEventListener('input', (e) => {
+    settings.accent = parseInt(e.target.value, 10);
+    document.documentElement.style.setProperty('--accent-strength', settings.accent / 100);
+});
+document.getElementById('accentRange').addEventListener('change', () => {
+    saveSettings();
+    applySettings();
+});
+document.getElementById('motionToggle').addEventListener('change', (e) => {
+    settings.reducedMotion = e.target.checked;
+    saveSettings();
+    applySettings();
+});
+document.getElementById('compactToggle').addEventListener('change', (e) => {
+    settings.compact = e.target.checked;
+    saveSettings();
+    applySettings();
+});
+document.getElementById('keepBetToggle').addEventListener('change', (e) => {
+    settings.keepBet = e.target.checked;
+    saveSettings();
+});
+document.getElementById('cardCountToggle').addEventListener('change', (e) => {
+    settings.showCardCount = e.target.checked;
+    saveSettings();
+    updateUI();
+});
+document.getElementById('fastDealerToggle').addEventListener('change', (e) => {
+    settings.fastDealer = e.target.checked;
+    saveSettings();
+});
+document.getElementById('confirmDealToggle').addEventListener('change', (e) => {
+    settings.confirmDeal = e.target.checked;
+    saveSettings();
+});
+
+loadSettings();
 loadBalance();
-resetGameUIForNewRound();
+loadLastBet();
+buildShoe();
+applySettings();
+phase = 'betting';
+
+if (settings.keepBet && lastBet > 0 && balance >= lastBet) {
+    currentBet = lastBet;
+}
+
+setGameState('Ready', '#9aff9e');
 updateUI();
